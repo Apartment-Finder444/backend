@@ -5,31 +5,31 @@
   "interval": {
     "coverage": 0.8,
     "edges": [
-      6.661283362863661,
-      6.817923887439246,
-      6.993027909954484,
-      7.195238454626971
+      6.668219416205268,
+      6.825780089198509,
+      6.988548677808398,
+      7.196194787730705
     ],
     "limits": [
       [
-        -0.21818043050398073,
-        0.18421094110046085
+        -0.22925414239419428,
+        0.16813121861814562
       ],
       [
-        -0.23377545041732015,
-        0.18704633807661628
+        -0.22596168952270015,
+        0.19917994499748115
       ],
       [
-        -0.24125691253264167,
-        0.26302527289325783
+        -0.2517148332241783,
+        0.25321287752817767
       ],
       [
-        -0.24484854632928316,
-        0.23550093505496072
+        -0.252527300283524,
+        0.24611898033607904
       ],
       [
-        -0.23700082516435783,
-        0.3077966398951714
+        -0.22926683164298114,
+        0.30281383496321723
       ]
     ]
   },
@@ -58,1126 +58,1158 @@
   "importance": [
     {
       "feature": "Square footage",
-      "linear_dollars": 54.38061103740555,
+      "linear_dollars": 53.634934150043996,
       "linear_change": "10% more square footage",
-      "linear_permutation_dollars": 153.0855838275301,
-      "forest_permutation_dollars": 154.1856228797113,
-      "forest_share": 0.3143536430879555,
-      "forest_impurity_share": 0.3617010897823944
+      "linear_permutation_dollars": 121.88935404667104,
+      "forest_permutation_dollars": 192.09345850720987,
+      "forest_share": 0.3249076250781857,
+      "forest_impurity_share": 0.35308692919590107
     },
     {
       "feature": "Distance from campus",
-      "linear_dollars": -2.9082547502052014,
+      "linear_dollars": -2.3381716519526474,
       "linear_change": "10 more miles from campus",
-      "linear_permutation_dollars": 15.48866394180834,
-      "forest_permutation_dollars": 111.20087783181448,
-      "forest_share": 0.22671634623340314,
-      "forest_impurity_share": 0.2227616748632642
+      "linear_permutation_dollars": 4.294161402103225,
+      "forest_permutation_dollars": 133.5446090829882,
+      "forest_share": 0.22587787276223076,
+      "forest_impurity_share": 0.23178898923012564
     },
     {
       "feature": "Bathrooms",
-      "linear_dollars": 193.2121660076796,
+      "linear_dollars": 193.91292149004346,
       "linear_change": "one more bathroom",
-      "linear_permutation_dollars": 66.96970062195889,
-      "forest_permutation_dollars": 86.9170851887622,
-      "forest_share": 0.17720655055490822,
-      "forest_impurity_share": 0.09836556458303788
+      "linear_permutation_dollars": 50.601686937171586,
+      "forest_permutation_dollars": 108.15467580350305,
+      "forest_share": 0.1829332405668482,
+      "forest_impurity_share": 0.10607410911604485
     },
     {
       "feature": "Bedrooms",
-      "linear_dollars": -55.58827057011102,
+      "linear_dollars": -56.9094788533978,
       "linear_change": "one more bedroom, same square footage",
-      "linear_permutation_dollars": -3.615888614378059,
-      "forest_permutation_dollars": 35.5894356451584,
-      "forest_share": 0.07255974027635509,
-      "forest_impurity_share": 0.05791454648592964
+      "linear_permutation_dollars": 7.67833234341316,
+      "forest_permutation_dollars": 38.489553528074694,
+      "forest_share": 0.06510138098563664,
+      "forest_impurity_share": 0.05531538602991874
     },
     {
       "feature": "State",
       "linear_dollars": null,
-      "linear_change": "ranges from -112 to +342 dollars across categories",
-      "linear_permutation_dollars": 20.20018391115435,
-      "forest_permutation_dollars": 24.387821954370065,
-      "forest_share": 0.04972189063514459,
-      "forest_impurity_share": 0.06303475364099502
+      "linear_change": "ranges from -118 to +322 dollars across categories",
+      "linear_permutation_dollars": 27.67418306763028,
+      "forest_permutation_dollars": 31.697409085935384,
+      "forest_share": 0.053613121379958016,
+      "forest_impurity_share": 0.060946932059111815
     },
     {
       "feature": "Chicago metro",
-      "linear_dollars": 503.35819084465976,
-      "linear_change": "inside the Chicago metro rather than elsewhere in Illinois",
-      "linear_permutation_dollars": 66.70152148615637,
-      "forest_permutation_dollars": 24.26463170524744,
-      "forest_share": 0.049470730359099775,
-      "forest_impurity_share": 0.027253976855609235
+      "linear_dollars": 509.3818243329376,
+      "linear_change": "within 50 miles of downtown Chicago rather than farther away",
+      "linear_permutation_dollars": 43.39172154066536,
+      "forest_permutation_dollars": 10.392847066106777,
+      "forest_share": 0.01757850207024517,
+      "forest_impurity_share": 0.02537774268416464
     },
     {
       "feature": "Amenity count",
-      "linear_dollars": 75.78533799159483,
+      "linear_dollars": 81.79347342795344,
       "linear_change": "one more listed amenity of any kind",
-      "linear_permutation_dollars": 136.6630323636558,
-      "forest_permutation_dollars": 7.446335197782389,
-      "forest_share": 0.015181587967531442,
-      "forest_impurity_share": 0.029566620834284272
-    },
-    {
-      "feature": "Amenity: Pool",
-      "linear_dollars": 1.8494496647084402,
-      "linear_change": "Pool listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 6.502884885934009,
-      "forest_permutation_dollars": 6.177344724648458,
-      "forest_share": 0.012594370230733941,
-      "forest_impurity_share": 0.010776891779296173
-    },
-    {
-      "feature": "Amenity: Refrigerator",
-      "linear_dollars": -89.40101859853092,
-      "linear_change": "Refrigerator listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 11.510761048983715,
-      "forest_permutation_dollars": 5.9442511373726346,
-      "forest_share": 0.012119139032311762,
-      "forest_impurity_share": 0.00967520407084258
+      "linear_permutation_dollars": 170.4309557458913,
+      "forest_permutation_dollars": 10.206277064486926,
+      "forest_share": 0.01726293684169334,
+      "forest_impurity_share": 0.028795418343880566
     },
     {
       "feature": "Amenity: Storage",
-      "linear_dollars": 30.373989969935643,
+      "linear_dollars": 33.55444063622633,
       "linear_change": "Storage listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 2.235349276625368,
-      "forest_permutation_dollars": 4.752418268446627,
-      "forest_share": 0.009689230216551744,
-      "forest_impurity_share": 0.008543010739139302
+      "linear_permutation_dollars": 0.6999078172145119,
+      "forest_permutation_dollars": 8.991049498039558,
+      "forest_share": 0.015207496195185652,
+      "forest_impurity_share": 0.008304930145251514
     },
     {
-      "feature": "Amenity: AC",
-      "linear_dollars": -84.94871146801412,
-      "linear_change": "AC listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 10.760493330308828,
-      "forest_permutation_dollars": 4.275601824962303,
-      "forest_share": 0.008717096866541048,
-      "forest_impurity_share": 0.009054373906929562
+      "feature": "Amenity: Parking",
+      "linear_dollars": 99.04186389053476,
+      "linear_change": "Parking listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 0.5344527875411018,
+      "forest_permutation_dollars": 8.667639954835817,
+      "forest_share": 0.01466048003218599,
+      "forest_impurity_share": 0.01084211787568068
     },
     {
       "feature": "Pet policy",
       "linear_dollars": null,
-      "linear_change": "ranges from -127 to +70 dollars across categories",
-      "linear_permutation_dollars": -0.5200941459732803,
-      "forest_permutation_dollars": 3.8700785504126545,
-      "forest_share": 0.007890316027116793,
-      "forest_impurity_share": 0.024148544131596675
+      "linear_change": "ranges from -123 to +63 dollars across categories",
+      "linear_permutation_dollars": 1.4481250397535745,
+      "forest_permutation_dollars": 8.382964717714458,
+      "forest_share": 0.014178979225597105,
+      "forest_impurity_share": 0.024680812557120048
     },
     {
-      "feature": "Amenity: Parking",
-      "linear_dollars": 98.32558939431485,
-      "linear_change": "Parking listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 1.071513374209792,
-      "forest_permutation_dollars": 3.7014426229542323,
-      "forest_share": 0.007546501103507293,
-      "forest_impurity_share": 0.010753211306917717
+      "feature": "Amenity: Refrigerator",
+      "linear_dollars": -83.95897121885075,
+      "linear_change": "Refrigerator listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 16.102715617124876,
+      "forest_permutation_dollars": 6.4365263363864305,
+      "forest_share": 0.010886765754337327,
+      "forest_impurity_share": 0.009828388887268271
+    },
+    {
+      "feature": "Amenity: Pool",
+      "linear_dollars": 3.938602854210078,
+      "linear_change": "Pool listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 3.5953066051120004,
+      "forest_permutation_dollars": 5.1575790250720726,
+      "forest_share": 0.008723549282790054,
+      "forest_impurity_share": 0.010129624791624233
+    },
+    {
+      "feature": "Amenity: AC",
+      "linear_dollars": -94.25680767712713,
+      "linear_change": "AC listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 10.01571595764375,
+      "forest_permutation_dollars": 5.062384961177043,
+      "forest_share": 0.008562537671764714,
+      "forest_impurity_share": 0.008625575242350395
     },
     {
       "feature": "Amenity: Playground",
-      "linear_dollars": -118.80973104698884,
+      "linear_dollars": -117.13962381605111,
       "linear_change": "Playground listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 8.5377578220837,
-      "forest_permutation_dollars": 3.61822800247445,
-      "forest_share": 0.007376843137884849,
-      "forest_impurity_share": 0.008640566521874568
-    },
-    {
-      "feature": "Amenity: Dishwasher",
-      "linear_dollars": 29.414683234015072,
-      "linear_change": "Dishwasher listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 2.9731426165744663,
-      "forest_permutation_dollars": 2.813957286617415,
-      "forest_share": 0.005737096027638001,
-      "forest_impurity_share": 0.006643452498507172
-    },
-    {
-      "feature": "Amenity: Washer Dryer",
-      "linear_dollars": 7.408859082803967,
-      "linear_change": "Washer Dryer listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 5.099635194818563,
-      "forest_permutation_dollars": 2.7435498245314762,
-      "forest_share": 0.005593549296146965,
-      "forest_impurity_share": 0.009943355050695775
-    },
-    {
-      "feature": "Amenity: Gym",
-      "linear_dollars": 91.16167235703121,
-      "linear_change": "Gym listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": -0.6091213133469523,
-      "forest_permutation_dollars": 2.3501211345864474,
-      "forest_share": 0.004791426895435015,
-      "forest_impurity_share": 0.010746346550073657
+      "linear_permutation_dollars": 10.264893406577983,
+      "forest_permutation_dollars": 4.651624388124685,
+      "forest_share": 0.007867775636121595,
+      "forest_impurity_share": 0.008007700512832264
     },
     {
       "feature": "Amenity: Patio/Deck",
-      "linear_dollars": -14.330788084353953,
+      "linear_dollars": -26.318061448792466,
       "linear_change": "Patio/Deck listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 9.212854472791616,
-      "forest_permutation_dollars": 1.9174673125853474,
-      "forest_share": 0.003909332296718249,
-      "forest_impurity_share": 0.006600797069548427
+      "linear_permutation_dollars": 7.3090780431296825,
+      "forest_permutation_dollars": 3.9908088589927844,
+      "forest_share": 0.006750069672297887,
+      "forest_impurity_share": 0.007094350307682619
     },
     {
-      "feature": "Amenity: Wood Floors",
-      "linear_dollars": -27.94514400546991,
-      "linear_change": "Wood Floors listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 2.4507075583912297,
-      "forest_permutation_dollars": 0.8992887661247664,
-      "forest_share": 0.001833469908150505,
-      "forest_impurity_share": 0.0037290110171419137
+      "feature": "Amenity: Washer Dryer",
+      "linear_dollars": 11.354749768849416,
+      "linear_change": "Washer Dryer listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 3.547139688529808,
+      "forest_permutation_dollars": 3.4719422691518047,
+      "forest_share": 0.0058724566981355085,
+      "forest_impurity_share": 0.010849096721017856
+    },
+    {
+      "feature": "Amenity: Dishwasher",
+      "linear_dollars": 28.307662216715016,
+      "linear_change": "Dishwasher listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 1.5784207673101718,
+      "forest_permutation_dollars": 3.1898051078764977,
+      "forest_share": 0.005395248802933702,
+      "forest_impurity_share": 0.006995302838644074
+    },
+    {
+      "feature": "Amenity: Gym",
+      "linear_dollars": 83.08058963842231,
+      "linear_change": "Gym listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": -0.016143660772161183,
+      "forest_permutation_dollars": 2.976855930430008,
+      "forest_share": 0.005035065733483187,
+      "forest_impurity_share": 0.009416912093486864
     },
     {
       "feature": "Amenities not listed",
-      "linear_dollars": 84.84841067973747,
+      "linear_dollars": 84.00204883311004,
       "linear_change": "no amenity list in the listing",
-      "linear_permutation_dollars": 4.027882632549586,
-      "forest_permutation_dollars": 0.8254720980819684,
-      "forest_share": 0.001682972487661625,
-      "forest_impurity_share": 0.003887255451354194
+      "linear_permutation_dollars": 3.912289141949782,
+      "forest_permutation_dollars": 1.5939705509089321,
+      "forest_share": 0.002696048007907309,
+      "forest_impurity_share": 0.003894369603274263
     },
     {
       "feature": "Amenity: Clubhouse",
-      "linear_dollars": -53.323712737019015,
+      "linear_dollars": -58.84376480853758,
       "linear_change": "Clubhouse listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 8.958515896767016,
-      "forest_permutation_dollars": 0.7094835174257923,
-      "forest_share": 0.001446494973060178,
-      "forest_impurity_share": 0.0036234666661201223
-    },
-    {
-      "feature": "Amenity: Internet Access",
-      "linear_dollars": 55.482644511418016,
-      "linear_change": "Internet Access listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 0.4610892128970249,
-      "forest_permutation_dollars": 0.6856029566692314,
-      "forest_share": 0.0013978072865392063,
-      "forest_impurity_share": 0.0033793109330358517
+      "linear_permutation_dollars": 10.515216957036818,
+      "forest_permutation_dollars": 1.2238160339618616,
+      "forest_share": 0.0020699672139654277,
+      "forest_impurity_share": 0.003593792148565653
     },
     {
       "feature": "Amenity: Cable or Satellite",
-      "linear_dollars": -15.525388093423425,
+      "linear_dollars": -13.036597338415634,
       "linear_change": "Cable or Satellite listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 4.37492456368692,
-      "forest_permutation_dollars": 0.6009960530591798,
-      "forest_share": 0.0012253107341144668,
-      "forest_impurity_share": 0.003597447127740767
+      "linear_permutation_dollars": 3.5819624777179344,
+      "forest_permutation_dollars": 0.6987667581812275,
+      "forest_share": 0.0011818968206859799,
+      "forest_impurity_share": 0.003407687080943384
+    },
+    {
+      "feature": "Amenity: Internet Access",
+      "linear_dollars": 61.91820375078757,
+      "linear_change": "Internet Access listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 0.33903424056193215,
+      "forest_permutation_dollars": 0.6110573795764935,
+      "forest_share": 0.001033544835558501,
+      "forest_impurity_share": 0.0033531070742435546
+    },
+    {
+      "feature": "Amenity: Wood Floors",
+      "linear_dollars": -34.57043974725184,
+      "linear_change": "Wood Floors listed, which also adds one to the amenity count",
+      "linear_permutation_dollars": 2.362662791529624,
+      "forest_permutation_dollars": 0.5648722768226208,
+      "forest_share": 0.0009554271725919116,
+      "forest_impurity_share": 0.0039754993192518155
     },
     {
       "feature": "Amenity: Fireplace",
-      "linear_dollars": -13.340468953952595,
+      "linear_dollars": -9.498535754695636,
       "linear_change": "Fireplace listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 2.842716114573386,
-      "forest_permutation_dollars": 0.42604979652609243,
-      "forest_share": 0.0008686303117855919,
-      "forest_impurity_share": 0.002389049554071625
+      "linear_permutation_dollars": 4.369546935331459,
+      "forest_permutation_dollars": 0.5577183721277834,
+      "forest_share": 0.000943327030283588,
+      "forest_impurity_share": 0.0025504893051629595
     },
     {
       "feature": "Amenity: Tennis",
-      "linear_dollars": -55.49459994941499,
+      "linear_dollars": -54.5276809937295,
       "linear_change": "Tennis listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 3.4696284620694997,
-      "forest_permutation_dollars": 0.10968833602653376,
-      "forest_share": 0.00022363257604826874,
-      "forest_impurity_share": 0.0013646340369276998
+      "linear_permutation_dollars": 4.122511285102564,
+      "forest_permutation_dollars": 0.2501322953297745,
+      "forest_share": 0.00042307474009013215,
+      "forest_impurity_share": 0.0011178650966584115
     },
     {
       "feature": "Amenity: Garbage Disposal",
-      "linear_dollars": 10.994003083731236,
+      "linear_dollars": 6.392786379729052,
       "linear_change": "Garbage Disposal listed, which also adds one to the amenity count",
-      "linear_permutation_dollars": 1.2414599097806558,
-      "forest_permutation_dollars": 0.07175371782852835,
-      "forest_share": 0.00014629147765677402,
-      "forest_impurity_share": 0.0019058445426715879
+      "linear_permutation_dollars": 0.8895345219819546,
+      "forest_permutation_dollars": 0.1664947024881826,
+      "forest_share": 0.0002816097892865214,
+      "forest_impurity_share": 0.0019468717397939752
     }
   ],
   "linear_effects": [
     {
       "feature": "bedrooms",
       "change": "one more bedroom, same square footage",
-      "coefficient": -0.058395004649642895,
-      "dollars": -55.58827057011102
+      "coefficient": -0.05982526922236823,
+      "dollars": -56.9094788533978
     },
     {
       "feature": "bathrooms",
       "change": "one more bathroom",
-      "coefficient": 0.17994813531985782,
-      "dollars": 193.2121660076796
+      "coefficient": 0.18054525347680456,
+      "dollars": 193.91292149004346
     },
     {
       "feature": "log_square_feet",
       "change": "10% more square footage",
-      "coefficient": 0.566628995610509,
-      "dollars": 54.38061103740555
+      "coefficient": 0.5590626250179855,
+      "dollars": 53.634934150043996
     },
     {
       "feature": "distance_from_campus_miles",
       "change": "10 more miles from campus",
-      "coefficient": -0.0002972018964319444,
-      "dollars": -2.9082547502052014
+      "coefficient": -0.00023887402102963913,
+      "dollars": -2.3381716519526474
     },
     {
       "feature": "amenities_unknown",
       "change": "no amenity list in the listing",
-      "coefficient": 0.08303515895806242,
-      "dollars": 84.84841067973747
+      "coefficient": 0.08224002383014646,
+      "dollars": 84.00204883311004
     },
     {
       "feature": "amenity_count",
       "change": "one more listed amenity of any kind",
-      "coefficient": 0.07448759352068107,
-      "dollars": 75.78533799159483
+      "coefficient": 0.08016214176042422,
+      "dollars": 81.79347342795344
     },
     {
       "feature": "amenity_ac",
       "change": "AC listed, which also adds one to the amenity count",
-      "coefficient": -0.16515914293001718,
-      "dollars": -84.94871146801412
+      "coefficient": -0.1812876554861648,
+      "dollars": -94.25680767712713
     },
     {
       "feature": "amenity_cable_or_satellite",
       "change": "Cable or Satellite listed, which also adds one to the amenity count",
-      "coefficient": -0.09045665572968485,
-      "dollars": -15.525388093423425
+      "coefficient": -0.09355406495310153,
+      "dollars": -13.036597338415634
     },
     {
       "feature": "amenity_clubhouse",
       "change": "Clubhouse listed, which also adds one to the amenity count",
-      "coefficient": -0.13043586528414886,
-      "dollars": -53.323712737019015
+      "coefficient": -0.14208505508355967,
+      "dollars": -58.84376480853758
     },
     {
       "feature": "amenity_dishwasher",
       "change": "Dishwasher listed, which also adds one to the amenity count",
-      "coefficient": -0.044914244887992186,
-      "dollars": 29.414683234015072
+      "coefficient": -0.051686090910924194,
+      "dollars": 28.307662216715016
     },
     {
       "feature": "amenity_fireplace",
       "change": "Fireplace listed, which also adds one to the amenity count",
-      "coefficient": -0.08819381958259037,
-      "dollars": -13.340468953952595
+      "coefficient": -0.08990180206358145,
+      "dollars": -9.498535754695636
     },
     {
       "feature": "amenity_garbage_disposal",
       "change": "Garbage Disposal listed, which also adds one to the amenity count",
-      "coefficient": -0.06333168225229718,
-      "dollars": 10.994003083731236
+      "coefficient": -0.07366007467978158,
+      "dollars": 6.392786379729052
     },
     {
       "feature": "amenity_gym",
       "change": "Gym listed, which also adds one to the amenity count",
-      "coefficient": 0.014458848451682289,
-      "dollars": 91.16167235703121
+      "coefficient": 0.0012114754377807147,
+      "dollars": 83.08058963842231
     },
     {
       "feature": "amenity_internet_access",
       "change": "Internet Access listed, which also adds one to the amenity count",
-      "coefficient": -0.019417244981264774,
-      "dollars": 55.482644511418016
+      "coefficient": -0.018895993472433703,
+      "dollars": 61.91820375078757
     },
     {
       "feature": "amenity_parking",
       "change": "Parking listed, which also adds one to the amenity count",
-      "coefficient": 0.02112457165949848,
-      "dollars": 98.32558939431485
+      "coefficient": 0.016114049866847877,
+      "dollars": 99.04186389053476
     },
     {
       "feature": "amenity_patio_deck",
       "change": "Patio/Deck listed, which also adds one to the amenity count",
-      "coefficient": -0.08921882034471552,
-      "dollars": -14.330788084353953
+      "coefficient": -0.1073844953112049,
+      "dollars": -26.318061448792466
     },
     {
       "feature": "amenity_playground",
       "change": "Playground listed, which also adds one to the amenity count",
-      "coefficient": -0.2037246991632361,
-      "dollars": -118.80973104698884
+      "coefficient": -0.20746182432546206,
+      "dollars": -117.13962381605111
     },
     {
       "feature": "amenity_pool",
       "change": "Pool listed, which also adds one to the amenity count",
-      "coefficient": -0.07260217849773774,
-      "dollars": 1.8494496647084402
+      "coefficient": -0.07615121379283056,
+      "dollars": 3.938602854210078
     },
     {
       "feature": "amenity_refrigerator",
       "change": "Refrigerator listed, which also adds one to the amenity count",
-      "coefficient": -0.1701459160200338,
-      "dollars": -89.40101859853092
+      "coefficient": -0.1697285104480997,
+      "dollars": -83.95897121885075
     },
     {
       "feature": "amenity_storage",
       "change": "Storage listed, which also adds one to the amenity count",
-      "coefficient": -0.043964336790396186,
-      "dollars": 30.373989969935643
+      "coefficient": -0.04649603349832878,
+      "dollars": 33.55444063622633
     },
     {
       "feature": "amenity_tennis",
       "change": "Tennis listed, which also adds one to the amenity count",
-      "coefficient": -0.13278127332532946,
-      "dollars": -55.49459994941499
+      "coefficient": -0.1374104910902539,
+      "dollars": -54.5276809937295
     },
     {
       "feature": "amenity_washer_dryer",
       "change": "Washer Dryer listed, which also adds one to the amenity count",
-      "coefficient": -0.06695596726912253,
-      "dollars": 7.408859082803967
+      "coefficient": -0.06864227163910773,
+      "dollars": 11.354749768849416
     },
     {
       "feature": "amenity_wood_floors",
       "change": "Wood Floors listed, which also adds one to the amenity count",
-      "coefficient": -0.1034175102110142,
-      "dollars": -27.94514400546991
+      "coefficient": -0.11607532809888572,
+      "dollars": -34.57043974725184
     },
     {
       "feature": "pets_unknown",
       "change": "pet policy not stated",
-      "coefficient": -0.08898968562972845,
-      "dollars": -83.44209051447923
+      "coefficient": -0.09489280373477746,
+      "dollars": -88.71898734600246
     },
     {
       "feature": "pets_none_allowed",
       "change": "explicitly no pets",
-      "coefficient": -0.06833440665997448,
-      "dollars": -64.73085917267132
+      "coefficient": -0.06999617864014135,
+      "dollars": -66.25056473342953
     },
     {
       "feature": "pets_cats",
       "change": "cats allowed",
-      "coefficient": -0.1385577629267108,
-      "dollars": -126.79929854925676
+      "coefficient": -0.13355430943358934,
+      "dollars": -122.51965093860541
     },
     {
       "feature": "pets_dogs",
       "change": "dogs allowed",
-      "coefficient": 0.06852211420606037,
-      "dollars": 69.50582118332872
+      "coefficient": 0.062245825599226035,
+      "dollars": 62.93944753816976
     },
     {
       "feature": "is_chicago_metro",
-      "change": "inside the Chicago metro rather than elsewhere in Illinois",
-      "coefficient": 0.4145112725599514,
-      "dollars": 503.35819084465976
+      "change": "within 50 miles of downtown Chicago rather than farther away",
+      "coefficient": 0.41856385818909597,
+      "dollars": 509.3818243329376
     },
     {
       "feature": "state_IA",
       "change": "in IA rather than OH",
-      "coefficient": -0.07081297014087154,
-      "dollars": -66.99660278570568
+      "coefficient": -0.07921735608724187,
+      "dollars": -74.63768144278106
     },
     {
       "feature": "state_IL",
       "change": "in IL rather than OH",
-      "coefficient": -0.017689358309040393,
-      "dollars": -17.183143682800313
+      "coefficient": -0.0337661711417553,
+      "dollars": -32.53840749249226
     },
     {
       "feature": "state_IN",
       "change": "in IN rather than OH",
-      "coefficient": -0.08173883551744471,
-      "dollars": -76.91765824062455
+      "coefficient": -0.10548681679898782,
+      "dollars": -98.11139057197822
     },
     {
       "feature": "state_KS",
       "change": "in KS rather than OH",
-      "coefficient": -0.12090711683552745,
-      "dollars": -111.60606416803692
+      "coefficient": -0.12833540129283824,
+      "dollars": -118.0328418259841
     },
     {
       "feature": "state_MI",
       "change": "in MI rather than OH",
-      "coefficient": 0.09697990744934051,
-      "dollars": 99.80146996488789
+      "coefficient": 0.09390025506519536,
+      "dollars": 96.48117209933913
     },
     {
       "feature": "state_MN",
       "change": "in MN rather than OH",
-      "coefficient": 0.299591036000866,
-      "dollars": 342.3207392516465
+      "coefficient": 0.28399141908071707,
+      "dollars": 321.85310099343167
     },
     {
       "feature": "state_MO",
       "change": "in MO rather than OH",
-      "coefficient": -0.0087190165702813,
-      "dollars": -8.50749385314563
+      "coefficient": -0.008322587543658359,
+      "dollars": -8.122289676548757
     },
     {
       "feature": "state_ND",
       "change": "in ND rather than OH",
-      "coefficient": -0.0492702206931605,
-      "dollars": -47.114611894029665
+      "coefficient": -0.07610578439820766,
+      "dollars": -71.81619433077158
     },
     {
       "feature": "state_NE",
       "change": "in NE rather than OH",
-      "coefficient": -0.07363282758836541,
-      "dollars": -69.56751570738159
+      "coefficient": -0.08451266474834915,
+      "dollars": -79.41918343233985
     },
     {
       "feature": "state_SD",
       "change": "in SD rather than OH",
-      "coefficient": -0.08656992780461582,
-      "dollars": -81.2700106034895
+      "coefficient": -0.09831126580689338,
+      "dollars": -91.76059590961121
     },
     {
       "feature": "state_WI",
       "change": "in WI rather than OH",
-      "coefficient": 0.12837288255625556,
-      "dollars": 134.2373448596124
+      "coefficient": 0.12963484833686,
+      "dollars": 135.6443618772317
     }
   ],
   "variants": {
     "excluding_flagged": {
       "exclude_flagged": true,
-      "train_rows": 9211,
-      "test_rows": 2300,
-      "baseline_value": 1117.2367821083487,
+      "train_rows": 9205,
+      "test_rows": 2306,
+      "baseline_value": 1122.3697990222704,
       "baseline": {
         "held_out_all": {
-          "rmse": 619.6106059643555,
-          "mae": 385.7054773829023,
-          "r2": -0.0007144163693542094,
-          "rows": 2300
+          "rmse": 534.1126995680428,
+          "mae": 380.59926724464856,
+          "r2": -0.00029103328276414153,
+          "rows": 2306
         },
         "held_out_unflagged": {
-          "rmse": 619.6106059643555,
-          "mae": 385.7054773829023,
-          "r2": -0.0007144163693542094,
-          "rows": 2300
+          "rmse": 534.1126995680428,
+          "mae": 380.59926724464856,
+          "r2": -0.00029103328276414153,
+          "rows": 2306
         },
         "chicago_metro": {
-          "rmse": 1639.7610976743604,
-          "mae": 864.6097433670444,
-          "r2": -0.2738560245227637,
-          "rows": 130
+          "rmse": 883.4841230903698,
+          "mae": 536.805099693119,
+          "r2": -0.2724794920141085,
+          "rows": 157
         },
         "outside_chicago_metro": {
-          "rmse": 495.81830024712025,
-          "mae": 357.01536006588,
-          "r2": -0.0031994100759238364,
-          "rows": 2170
+          "rmse": 499.0926545994005,
+          "mae": 369.18730089080503,
+          "r2": -0.006349489065366143,
+          "rows": 2149
         },
         "near_campus": {
-          "rmse": 1755.582432252786,
-          "mae": 972.4666263871646,
-          "r2": -0.3584588662115362,
-          "rows": 115
+          "rmse": 1005.2614883442112,
+          "mae": 626.3051509538203,
+          "r2": -0.4480072141630984,
+          "rows": 117
         }
       },
       "models": {
         "linear": {
           "cross_validation": {
             "rmse": {
-              "mean": 379.90161214624743,
-              "std": 19.270390268950017
+              "mean": 391.85009891039783,
+              "std": 27.570743455861603
             },
             "mae": {
-              "mean": 249.56302582334106,
-              "std": 9.154452900360761
+              "mean": 252.479011403022,
+              "std": 9.181089783728252
             },
             "r2": {
-              "mean": 0.4825169179287448,
-              "std": 0.023980652006621358
+              "mean": 0.491799904940937,
+              "std": 0.036777293845268434
             }
           },
           "evaluation": {
             "held_out_all": {
-              "rmse": 419.1134641469834,
-              "mae": 254.84923781723447,
-              "r2": 0.542136845525936,
-              "rows": 2300
+              "rmse": 382.39110849489873,
+              "mae": 251.640562522869,
+              "r2": 0.48728486481444666,
+              "rows": 2306
             },
             "held_out_unflagged": {
-              "rmse": 419.1134641469834,
-              "mae": 254.84923781723447,
-              "r2": 0.542136845525936,
-              "rows": 2300
+              "rmse": 382.39110849489873,
+              "mae": 251.640562522869,
+              "r2": 0.48728486481444666,
+              "rows": 2306
             },
             "chicago_metro": {
-              "rmse": 976.3878422735443,
-              "mae": 587.9116251163706,
-              "r2": 0.548348024852634,
-              "rows": 130
+              "rmse": 592.996913810227,
+              "mae": 418.7945172129154,
+              "r2": 0.42673139358674395,
+              "rows": 157
             },
             "outside_chicago_metro": {
-              "rmse": 359.25915962925075,
-              "mae": 234.89619157350737,
-              "r2": 0.47330661596655665,
-              "rows": 2170
+              "rmse": 362.23661960274535,
+              "mae": 239.42875661950129,
+              "r2": 0.4698836747726388,
+              "rows": 2149
             },
             "near_campus": {
-              "rmse": 1039.3983237453085,
-              "mae": 624.5318145337108,
-              "r2": 0.5238233841316853,
-              "rows": 115
+              "rmse": 626.6454436671892,
+              "mae": 419.9176527525913,
+              "r2": 0.4373265696594991,
+              "rows": 117
             }
           },
           "interval_quantiles": {
             "coverage": 0.8,
             "edges": [
-              6.682747827554252,
-              6.8301501233667015,
-              6.9994021844405125,
-              7.181324322109482
+              6.685704775214807,
+              6.837128903470317,
+              7.003656758663366,
+              7.1824662924659854
             ],
             "limits": [
               [
-                -0.3006345542209951,
-                0.3165362235239444
+                -0.2890745897802081,
+                0.3037829085923942
               ],
               [
-                -0.2876512609267967,
-                0.36728613292373735
+                -0.29029897957719886,
+                0.37382214457364693
               ],
               [
-                -0.32791395080993074,
-                0.34394764191479055
+                -0.32646107330025753,
+                0.3362909509601817
               ],
               [
-                -0.36196461661956114,
-                0.35625630429783284
+                -0.3597770665457231,
+                0.3619851017640184
               ],
               [
-                -0.38550050211033915,
-                0.44754731428351807
+                -0.3858921187891884,
+                0.44458427379374393
               ]
             ]
           },
-          "interval_coverage_held_out": 0.808695652173913,
-          "interval_median_width": 687.1643404834246,
-          "interval_median_relative_width": 0.6937878728747527,
+          "interval_coverage_held_out": 0.7918473547267997,
+          "interval_coverage_by_flag": {
+            "unflagged": {
+              "rows": 2306,
+              "coverage": 0.7918473547267997,
+              "rmse": 382.39110849489873,
+              "mae": 251.640562522869,
+              "r2": 0.48728486481444666
+            },
+            "flagged": {
+              "rows": 90,
+              "coverage": 0.6222222222222222,
+              "rmse": 385.4984808947887,
+              "mae": 271.727702477455,
+              "r2": 0.290579149255645
+            }
+          },
+          "interval_median_width": 671.189876628385,
+          "interval_median_relative_width": 0.7052387684820692,
           "error_by_price": [
             {
-              "band": "$325 to $735",
-              "rows": 468,
-              "mae": 177.06813681272456,
-              "median_percent_error": 0.23991801888388162,
-              "coverage": 0.6837606837606838
+              "band": "$369 to $720",
+              "rows": 470,
+              "mae": 177.77745668105274,
+              "median_percent_error": 0.25818671586796893,
+              "coverage": 0.6510638297872341
             },
             {
-              "band": "$735 to $895",
-              "rows": 454,
-              "mae": 152.55727477010856,
-              "median_percent_error": 0.14286259197787843,
-              "coverage": 0.9096916299559471
+              "band": "$720 to $889",
+              "rows": 453,
+              "mae": 154.12101053643892,
+              "median_percent_error": 0.14086521659453036,
+              "coverage": 0.869757174392936
             },
             {
-              "band": "$895 to $1,095",
+              "band": "$889 to $1,099",
               "rows": 462,
-              "mae": 162.85260263279199,
-              "median_percent_error": 0.14080125159395082,
-              "coverage": 0.9285714285714286
+              "mae": 161.1543037053707,
+              "median_percent_error": 0.13648613596773174,
+              "coverage": 0.9112554112554112
             },
             {
-              "band": "$1,095 to $1,415",
-              "rows": 456,
-              "mae": 205.34322041616448,
-              "median_percent_error": 0.13494009652001393,
-              "coverage": 0.8728070175438597
+              "band": "$1,099 to $1,415",
+              "rows": 461,
+              "mae": 212.94049906652333,
+              "median_percent_error": 0.15504121187665443,
+              "coverage": 0.8893709327548807
             },
             {
-              "band": "$1,415 to $15,000",
+              "band": "$1,415 to $6,995",
               "rows": 460,
-              "mae": 576.412924520726,
-              "median_percent_error": 0.25588691206862835,
-              "coverage": 0.6521739130434783
+              "mae": 552.8088182240996,
+              "median_percent_error": 0.2544417144167562,
+              "coverage": 0.6413043478260869
             }
           ],
           "coverage_by_predicted_band": [
             {
-              "band": "under $799",
-              "rows": 443,
-              "coverage": 0.8600451467268623
+              "band": "under $801",
+              "rows": 450,
+              "coverage": 0.7777777777777778
             },
             {
-              "band": "$799 to $925",
-              "rows": 465,
-              "coverage": 0.7741935483870968
+              "band": "$801 to $932",
+              "rows": 506,
+              "coverage": 0.7806324110671937
             },
             {
-              "band": "$925 to $1,096",
-              "rows": 477,
-              "coverage": 0.7966457023060797
+              "band": "$932 to $1,101",
+              "rows": 457,
+              "coverage": 0.8074398249452954
             },
             {
-              "band": "$1,096 to $1,315",
-              "rows": 474,
-              "coverage": 0.8016877637130801
+              "band": "$1,101 to $1,316",
+              "rows": 456,
+              "coverage": 0.793859649122807
             },
             {
-              "band": "$1,315 and up",
-              "rows": 441,
-              "coverage": 0.8140589569160998
+              "band": "$1,316 and up",
+              "rows": 437,
+              "coverage": 0.8009153318077803
             }
           ],
-          "abs_error_vs_prediction_spearman": 0.3387919502930098,
+          "abs_error_vs_prediction_spearman": 0.34556730860956536,
           "permutation_importance": {
-            "Bedrooms": -3.615888614378059,
-            "Bathrooms": 66.96970062195889,
-            "Square footage": 153.0855838275301,
-            "Distance from campus": 15.48866394180834,
-            "Amenity count": 136.6630323636558,
-            "Amenities not listed": 4.027882632549586,
-            "Pet policy": -0.5200941459732803,
-            "Chicago metro": 66.70152148615637,
-            "State": 20.20018391115435,
-            "Amenity: AC": 10.760493330308828,
-            "Amenity: Cable or Satellite": 4.37492456368692,
-            "Amenity: Clubhouse": 8.958515896767016,
-            "Amenity: Dishwasher": 2.9731426165744663,
-            "Amenity: Fireplace": 2.842716114573386,
-            "Amenity: Garbage Disposal": 1.2414599097806558,
-            "Amenity: Gym": -0.6091213133469523,
-            "Amenity: Internet Access": 0.4610892128970249,
-            "Amenity: Parking": 1.071513374209792,
-            "Amenity: Patio/Deck": 9.212854472791616,
-            "Amenity: Playground": 8.5377578220837,
-            "Amenity: Pool": 6.502884885934009,
-            "Amenity: Refrigerator": 11.510761048983715,
-            "Amenity: Storage": 2.235349276625368,
-            "Amenity: Tennis": 3.4696284620694997,
-            "Amenity: Washer Dryer": 5.099635194818563,
-            "Amenity: Wood Floors": 2.4507075583912297
+            "Bedrooms": 7.67833234341316,
+            "Bathrooms": 50.601686937171586,
+            "Square footage": 121.88935404667104,
+            "Distance from campus": 4.294161402103225,
+            "Amenity count": 170.4309557458913,
+            "Amenities not listed": 3.912289141949782,
+            "Pet policy": 1.4481250397535745,
+            "Chicago metro": 43.39172154066536,
+            "State": 27.67418306763028,
+            "Amenity: AC": 10.01571595764375,
+            "Amenity: Cable or Satellite": 3.5819624777179344,
+            "Amenity: Clubhouse": 10.515216957036818,
+            "Amenity: Dishwasher": 1.5784207673101718,
+            "Amenity: Fireplace": 4.369546935331459,
+            "Amenity: Garbage Disposal": 0.8895345219819546,
+            "Amenity: Gym": -0.016143660772161183,
+            "Amenity: Internet Access": 0.33903424056193215,
+            "Amenity: Parking": 0.5344527875411018,
+            "Amenity: Patio/Deck": 7.3090780431296825,
+            "Amenity: Playground": 10.264893406577983,
+            "Amenity: Pool": 3.5953066051120004,
+            "Amenity: Refrigerator": 16.102715617124876,
+            "Amenity: Storage": 0.6999078172145119,
+            "Amenity: Tennis": 4.122511285102564,
+            "Amenity: Washer Dryer": 3.547139688529808,
+            "Amenity: Wood Floors": 2.362662791529624
           },
           "dollar_effects": [
             {
               "feature": "bedrooms",
               "change": "one more bedroom, same square footage",
-              "coefficient": -0.058395004649642895,
-              "dollars": -55.58827057011102
+              "coefficient": -0.05982526922236823,
+              "dollars": -56.9094788533978
             },
             {
               "feature": "bathrooms",
               "change": "one more bathroom",
-              "coefficient": 0.17994813531985782,
-              "dollars": 193.2121660076796
+              "coefficient": 0.18054525347680456,
+              "dollars": 193.91292149004346
             },
             {
               "feature": "log_square_feet",
               "change": "10% more square footage",
-              "coefficient": 0.566628995610509,
-              "dollars": 54.38061103740555
+              "coefficient": 0.5590626250179855,
+              "dollars": 53.634934150043996
             },
             {
               "feature": "distance_from_campus_miles",
               "change": "10 more miles from campus",
-              "coefficient": -0.0002972018964319444,
-              "dollars": -2.9082547502052014
+              "coefficient": -0.00023887402102963913,
+              "dollars": -2.3381716519526474
             },
             {
               "feature": "amenities_unknown",
               "change": "no amenity list in the listing",
-              "coefficient": 0.08303515895806242,
-              "dollars": 84.84841067973747
+              "coefficient": 0.08224002383014646,
+              "dollars": 84.00204883311004
             },
             {
               "feature": "amenity_count",
               "change": "one more listed amenity of any kind",
-              "coefficient": 0.07448759352068107,
-              "dollars": 75.78533799159483
+              "coefficient": 0.08016214176042422,
+              "dollars": 81.79347342795344
             },
             {
               "feature": "amenity_ac",
               "change": "AC listed, which also adds one to the amenity count",
-              "coefficient": -0.16515914293001718,
-              "dollars": -84.94871146801412
+              "coefficient": -0.1812876554861648,
+              "dollars": -94.25680767712713
             },
             {
               "feature": "amenity_cable_or_satellite",
               "change": "Cable or Satellite listed, which also adds one to the amenity count",
-              "coefficient": -0.09045665572968485,
-              "dollars": -15.525388093423425
+              "coefficient": -0.09355406495310153,
+              "dollars": -13.036597338415634
             },
             {
               "feature": "amenity_clubhouse",
               "change": "Clubhouse listed, which also adds one to the amenity count",
-              "coefficient": -0.13043586528414886,
-              "dollars": -53.323712737019015
+              "coefficient": -0.14208505508355967,
+              "dollars": -58.84376480853758
             },
             {
               "feature": "amenity_dishwasher",
               "change": "Dishwasher listed, which also adds one to the amenity count",
-              "coefficient": -0.044914244887992186,
-              "dollars": 29.414683234015072
+              "coefficient": -0.051686090910924194,
+              "dollars": 28.307662216715016
             },
             {
               "feature": "amenity_fireplace",
               "change": "Fireplace listed, which also adds one to the amenity count",
-              "coefficient": -0.08819381958259037,
-              "dollars": -13.340468953952595
+              "coefficient": -0.08990180206358145,
+              "dollars": -9.498535754695636
             },
             {
               "feature": "amenity_garbage_disposal",
               "change": "Garbage Disposal listed, which also adds one to the amenity count",
-              "coefficient": -0.06333168225229718,
-              "dollars": 10.994003083731236
+              "coefficient": -0.07366007467978158,
+              "dollars": 6.392786379729052
             },
             {
               "feature": "amenity_gym",
               "change": "Gym listed, which also adds one to the amenity count",
-              "coefficient": 0.014458848451682289,
-              "dollars": 91.16167235703121
+              "coefficient": 0.0012114754377807147,
+              "dollars": 83.08058963842231
             },
             {
               "feature": "amenity_internet_access",
               "change": "Internet Access listed, which also adds one to the amenity count",
-              "coefficient": -0.019417244981264774,
-              "dollars": 55.482644511418016
+              "coefficient": -0.018895993472433703,
+              "dollars": 61.91820375078757
             },
             {
               "feature": "amenity_parking",
               "change": "Parking listed, which also adds one to the amenity count",
-              "coefficient": 0.02112457165949848,
-              "dollars": 98.32558939431485
+              "coefficient": 0.016114049866847877,
+              "dollars": 99.04186389053476
             },
             {
               "feature": "amenity_patio_deck",
               "change": "Patio/Deck listed, which also adds one to the amenity count",
-              "coefficient": -0.08921882034471552,
-              "dollars": -14.330788084353953
+              "coefficient": -0.1073844953112049,
+              "dollars": -26.318061448792466
             },
             {
               "feature": "amenity_playground",
               "change": "Playground listed, which also adds one to the amenity count",
-              "coefficient": -0.2037246991632361,
-              "dollars": -118.80973104698884
+              "coefficient": -0.20746182432546206,
+              "dollars": -117.13962381605111
             },
             {
               "feature": "amenity_pool",
               "change": "Pool listed, which also adds one to the amenity count",
-              "coefficient": -0.07260217849773774,
-              "dollars": 1.8494496647084402
+              "coefficient": -0.07615121379283056,
+              "dollars": 3.938602854210078
             },
             {
               "feature": "amenity_refrigerator",
               "change": "Refrigerator listed, which also adds one to the amenity count",
-              "coefficient": -0.1701459160200338,
-              "dollars": -89.40101859853092
+              "coefficient": -0.1697285104480997,
+              "dollars": -83.95897121885075
             },
             {
               "feature": "amenity_storage",
               "change": "Storage listed, which also adds one to the amenity count",
-              "coefficient": -0.043964336790396186,
-              "dollars": 30.373989969935643
+              "coefficient": -0.04649603349832878,
+              "dollars": 33.55444063622633
             },
             {
               "feature": "amenity_tennis",
               "change": "Tennis listed, which also adds one to the amenity count",
-              "coefficient": -0.13278127332532946,
-              "dollars": -55.49459994941499
+              "coefficient": -0.1374104910902539,
+              "dollars": -54.5276809937295
             },
             {
               "feature": "amenity_washer_dryer",
               "change": "Washer Dryer listed, which also adds one to the amenity count",
-              "coefficient": -0.06695596726912253,
-              "dollars": 7.408859082803967
+              "coefficient": -0.06864227163910773,
+              "dollars": 11.354749768849416
             },
             {
               "feature": "amenity_wood_floors",
               "change": "Wood Floors listed, which also adds one to the amenity count",
-              "coefficient": -0.1034175102110142,
-              "dollars": -27.94514400546991
+              "coefficient": -0.11607532809888572,
+              "dollars": -34.57043974725184
             },
             {
               "feature": "pets_unknown",
               "change": "pet policy not stated",
-              "coefficient": -0.08898968562972845,
-              "dollars": -83.44209051447923
+              "coefficient": -0.09489280373477746,
+              "dollars": -88.71898734600246
             },
             {
               "feature": "pets_none_allowed",
               "change": "explicitly no pets",
-              "coefficient": -0.06833440665997448,
-              "dollars": -64.73085917267132
+              "coefficient": -0.06999617864014135,
+              "dollars": -66.25056473342953
             },
             {
               "feature": "pets_cats",
               "change": "cats allowed",
-              "coefficient": -0.1385577629267108,
-              "dollars": -126.79929854925676
+              "coefficient": -0.13355430943358934,
+              "dollars": -122.51965093860541
             },
             {
               "feature": "pets_dogs",
               "change": "dogs allowed",
-              "coefficient": 0.06852211420606037,
-              "dollars": 69.50582118332872
+              "coefficient": 0.062245825599226035,
+              "dollars": 62.93944753816976
             },
             {
               "feature": "is_chicago_metro",
-              "change": "inside the Chicago metro rather than elsewhere in Illinois",
-              "coefficient": 0.4145112725599514,
-              "dollars": 503.35819084465976
+              "change": "within 50 miles of downtown Chicago rather than farther away",
+              "coefficient": 0.41856385818909597,
+              "dollars": 509.3818243329376
             },
             {
               "feature": "state_IA",
               "change": "in IA rather than OH",
-              "coefficient": -0.07081297014087154,
-              "dollars": -66.99660278570568
+              "coefficient": -0.07921735608724187,
+              "dollars": -74.63768144278106
             },
             {
               "feature": "state_IL",
               "change": "in IL rather than OH",
-              "coefficient": -0.017689358309040393,
-              "dollars": -17.183143682800313
+              "coefficient": -0.0337661711417553,
+              "dollars": -32.53840749249226
             },
             {
               "feature": "state_IN",
               "change": "in IN rather than OH",
-              "coefficient": -0.08173883551744471,
-              "dollars": -76.91765824062455
+              "coefficient": -0.10548681679898782,
+              "dollars": -98.11139057197822
             },
             {
               "feature": "state_KS",
               "change": "in KS rather than OH",
-              "coefficient": -0.12090711683552745,
-              "dollars": -111.60606416803692
+              "coefficient": -0.12833540129283824,
+              "dollars": -118.0328418259841
             },
             {
               "feature": "state_MI",
               "change": "in MI rather than OH",
-              "coefficient": 0.09697990744934051,
-              "dollars": 99.80146996488789
+              "coefficient": 0.09390025506519536,
+              "dollars": 96.48117209933913
             },
             {
               "feature": "state_MN",
               "change": "in MN rather than OH",
-              "coefficient": 0.299591036000866,
-              "dollars": 342.3207392516465
+              "coefficient": 0.28399141908071707,
+              "dollars": 321.85310099343167
             },
             {
               "feature": "state_MO",
               "change": "in MO rather than OH",
-              "coefficient": -0.0087190165702813,
-              "dollars": -8.50749385314563
+              "coefficient": -0.008322587543658359,
+              "dollars": -8.122289676548757
             },
             {
               "feature": "state_ND",
               "change": "in ND rather than OH",
-              "coefficient": -0.0492702206931605,
-              "dollars": -47.114611894029665
+              "coefficient": -0.07610578439820766,
+              "dollars": -71.81619433077158
             },
             {
               "feature": "state_NE",
               "change": "in NE rather than OH",
-              "coefficient": -0.07363282758836541,
-              "dollars": -69.56751570738159
+              "coefficient": -0.08451266474834915,
+              "dollars": -79.41918343233985
             },
             {
               "feature": "state_SD",
               "change": "in SD rather than OH",
-              "coefficient": -0.08656992780461582,
-              "dollars": -81.2700106034895
+              "coefficient": -0.09831126580689338,
+              "dollars": -91.76059590961121
             },
             {
               "feature": "state_WI",
               "change": "in WI rather than OH",
-              "coefficient": 0.12837288255625556,
-              "dollars": 134.2373448596124
+              "coefficient": 0.12963484833686,
+              "dollars": 135.6443618772317
             }
           ]
         },
         "forest": {
           "cross_validation": {
             "rmse": {
-              "mean": 294.15548515599437,
-              "std": 21.41415740830157
+              "mean": 313.9903606788829,
+              "std": 53.88596182894101
             },
             "mae": {
-              "mean": 172.73947650220722,
-              "std": 4.159163542308074
+              "mean": 174.577274068146,
+              "std": 7.149312456422715
             },
             "r2": {
-              "mean": 0.6898245732651984,
-              "std": 0.02529373026418835
+              "mean": 0.6764081826280747,
+              "std": 0.06124126488077748
             }
           },
           "evaluation": {
             "held_out_all": {
-              "rmse": 387.99425055235196,
-              "mae": 174.33250790917532,
-              "r2": 0.6076053744236534,
-              "rows": 2300
+              "rmse": 282.72898762606144,
+              "mae": 162.96916455467257,
+              "r2": 0.7197141047794593,
+              "rows": 2306
             },
             "held_out_unflagged": {
-              "rmse": 387.99425055235196,
-              "mae": 174.33250790917532,
-              "r2": 0.6076053744236533,
-              "rows": 2300
+              "rmse": 282.7289876260615,
+              "mae": 162.96916455467257,
+              "r2": 0.7197141047794593,
+              "rows": 2306
             },
             "chicago_metro": {
-              "rmse": 1160.2782108126114,
-              "mae": 413.02224217072506,
-              "r2": 0.36220154795152437,
-              "rows": 130
+              "rmse": 463.17624833077394,
+              "mae": 250.71059177069628,
+              "r2": 0.650259558053913,
+              "rows": 157
             },
             "outside_chicago_metro": {
-              "rmse": 280.9045789891292,
-              "mae": 160.03312290733132,
-              "r2": 0.6779970866618195,
-              "rows": 2170
+              "rmse": 264.76863117812155,
+              "mae": 156.55901840627067,
+              "r2": 0.7167828589566145,
+              "rows": 2149
             },
             "near_campus": {
-              "rmse": 1238.1152731449797,
-              "mae": 456.5177724399978,
-              "r2": 0.32434312214553096,
-              "rows": 115
+              "rmse": 516.0834743526945,
+              "mae": 276.41493163594504,
+              "r2": 0.618361183124168,
+              "rows": 117
             }
           },
           "interval_quantiles": {
             "coverage": 0.8,
             "edges": [
-              6.661283362863661,
-              6.817923887439246,
-              6.993027909954484,
-              7.195238454626971
+              6.668219416205268,
+              6.825780089198509,
+              6.988548677808398,
+              7.196194787730705
             ],
             "limits": [
               [
-                -0.21818043050398073,
-                0.18421094110046085
+                -0.22925414239419428,
+                0.16813121861814562
               ],
               [
-                -0.23377545041732015,
-                0.18704633807661628
+                -0.22596168952270015,
+                0.19917994499748115
               ],
               [
-                -0.24125691253264167,
-                0.26302527289325783
+                -0.2517148332241783,
+                0.25321287752817767
               ],
               [
-                -0.24484854632928316,
-                0.23550093505496072
+                -0.252527300283524,
+                0.24611898033607904
               ],
               [
-                -0.23700082516435783,
-                0.3077966398951714
+                -0.22926683164298114,
+                0.30281383496321723
               ]
             ]
           },
-          "interval_coverage_held_out": 0.8117391304347826,
-          "interval_median_width": 511.09988894330803,
-          "interval_median_relative_width": 0.48271947391386255,
+          "interval_coverage_held_out": 0.8148308759757156,
+          "interval_coverage_by_flag": {
+            "unflagged": {
+              "rows": 2306,
+              "coverage": 0.8148308759757156,
+              "rmse": 282.72898762606144,
+              "mae": 162.96916455467257,
+              "r2": 0.7197141047794594
+            },
+            "flagged": {
+              "rows": 90,
+              "coverage": 0.6222222222222222,
+              "rmse": 288.71849757493743,
+              "mae": 206.8609502875768,
+              "r2": 0.6020689526647456
+            }
+          },
+          "interval_median_width": 500.51264169244337,
+          "interval_median_relative_width": 0.5022167417614841,
           "error_by_price": [
             {
-              "band": "$325 to $735",
-              "rows": 468,
-              "mae": 121.41705172512677,
-              "median_percent_error": 0.12520794745547195,
-              "coverage": 0.7200854700854701
+              "band": "$369 to $720",
+              "rows": 470,
+              "mae": 111.51208149631064,
+              "median_percent_error": 0.13622048995930486,
+              "coverage": 0.725531914893617
             },
             {
-              "band": "$735 to $895",
-              "rows": 454,
-              "mae": 93.6364509555686,
-              "median_percent_error": 0.07292002416080798,
-              "coverage": 0.8590308370044053
+              "band": "$720 to $889",
+              "rows": 453,
+              "mae": 93.27333359968065,
+              "median_percent_error": 0.07133076474335052,
+              "coverage": 0.8852097130242825
             },
             {
-              "band": "$895 to $1,095",
+              "band": "$889 to $1,099",
               "rows": 462,
-              "mae": 103.97830943142361,
-              "median_percent_error": 0.0756239375805376,
-              "coverage": 0.8679653679653679
+              "mae": 101.88091071123394,
+              "median_percent_error": 0.07183813065404475,
+              "coverage": 0.8787878787878788
             },
             {
-              "band": "$1,095 to $1,415",
-              "rows": 456,
-              "mae": 140.59095384026926,
-              "median_percent_error": 0.08486280408286437,
-              "coverage": 0.8925438596491229
+              "band": "$1,099 to $1,415",
+              "rows": 461,
+              "mae": 141.3250862038378,
+              "median_percent_error": 0.08448216215389436,
+              "coverage": 0.8611713665943601
             },
             {
-              "band": "$1,415 to $15,000",
+              "band": "$1,415 to $6,995",
               "rows": 460,
-              "mae": 411.9199681335548,
-              "median_percent_error": 0.14517300506400338,
-              "coverage": 0.7217391304347827
+              "mae": 367.22510771868326,
+              "median_percent_error": 0.14222885087682574,
+              "coverage": 0.7260869565217392
             }
           ],
           "coverage_by_predicted_band": [
             {
-              "band": "under $782",
-              "rows": 459,
-              "coverage": 0.8104575163398693
+              "band": "under $787",
+              "rows": 511,
+              "coverage": 0.7984344422700587
             },
             {
-              "band": "$782 to $914",
-              "rows": 445,
-              "coverage": 0.8202247191011236
+              "band": "$787 to $921",
+              "rows": 452,
+              "coverage": 0.8075221238938053
             },
             {
-              "band": "$914 to $1,089",
-              "rows": 477,
-              "coverage": 0.8092243186582809
+              "band": "$921 to $1,084",
+              "rows": 430,
+              "coverage": 0.8069767441860465
             },
             {
-              "band": "$1,089 to $1,333",
-              "rows": 459,
-              "coverage": 0.8104575163398693
+              "band": "$1,084 to $1,334",
+              "rows": 471,
+              "coverage": 0.8428874734607219
             },
             {
-              "band": "$1,333 and up",
-              "rows": 460,
-              "coverage": 0.808695652173913
+              "band": "$1,334 and up",
+              "rows": 442,
+              "coverage": 0.8190045248868778
             }
           ],
-          "abs_error_vs_prediction_spearman": 0.35911293889190316,
+          "abs_error_vs_prediction_spearman": 0.33237169799015953,
           "permutation_importance": {
-            "Bedrooms": 35.5894356451584,
-            "Bathrooms": 86.9170851887622,
-            "Square footage": 154.1856228797113,
-            "Distance from campus": 111.20087783181448,
-            "Amenity count": 7.446335197782389,
-            "Amenities not listed": 0.8254720980819684,
-            "Pet policy": 3.8700785504126545,
-            "Chicago metro": 24.26463170524744,
-            "State": 24.387821954370065,
-            "Amenity: AC": 4.275601824962303,
-            "Amenity: Cable or Satellite": 0.6009960530591798,
-            "Amenity: Clubhouse": 0.7094835174257923,
-            "Amenity: Dishwasher": 2.813957286617415,
-            "Amenity: Fireplace": 0.42604979652609243,
-            "Amenity: Garbage Disposal": 0.07175371782852835,
-            "Amenity: Gym": 2.3501211345864474,
-            "Amenity: Internet Access": 0.6856029566692314,
-            "Amenity: Parking": 3.7014426229542323,
-            "Amenity: Patio/Deck": 1.9174673125853474,
-            "Amenity: Playground": 3.61822800247445,
-            "Amenity: Pool": 6.177344724648458,
-            "Amenity: Refrigerator": 5.9442511373726346,
-            "Amenity: Storage": 4.752418268446627,
-            "Amenity: Tennis": 0.10968833602653376,
-            "Amenity: Washer Dryer": 2.7435498245314762,
-            "Amenity: Wood Floors": 0.8992887661247664
+            "Bedrooms": 38.489553528074694,
+            "Bathrooms": 108.15467580350305,
+            "Square footage": 192.09345850720987,
+            "Distance from campus": 133.5446090829882,
+            "Amenity count": 10.206277064486926,
+            "Amenities not listed": 1.5939705509089321,
+            "Pet policy": 8.382964717714458,
+            "Chicago metro": 10.392847066106777,
+            "State": 31.697409085935384,
+            "Amenity: AC": 5.062384961177043,
+            "Amenity: Cable or Satellite": 0.6987667581812275,
+            "Amenity: Clubhouse": 1.2238160339618616,
+            "Amenity: Dishwasher": 3.1898051078764977,
+            "Amenity: Fireplace": 0.5577183721277834,
+            "Amenity: Garbage Disposal": 0.1664947024881826,
+            "Amenity: Gym": 2.976855930430008,
+            "Amenity: Internet Access": 0.6110573795764935,
+            "Amenity: Parking": 8.667639954835817,
+            "Amenity: Patio/Deck": 3.9908088589927844,
+            "Amenity: Playground": 4.651624388124685,
+            "Amenity: Pool": 5.1575790250720726,
+            "Amenity: Refrigerator": 6.4365263363864305,
+            "Amenity: Storage": 8.991049498039558,
+            "Amenity: Tennis": 0.2501322953297745,
+            "Amenity: Washer Dryer": 3.4719422691518047,
+            "Amenity: Wood Floors": 0.5648722768226208
           },
           "impurity_importance": {
-            "Bedrooms": 0.05791454648592964,
-            "Bathrooms": 0.09836556458303788,
-            "Square footage": 0.3617010897823944,
-            "Distance from campus": 0.2227616748632642,
-            "Amenity count": 0.029566620834284272,
-            "Amenities not listed": 0.003887255451354194,
-            "Pet policy": 0.024148544131596675,
-            "Chicago metro": 0.027253976855609235,
-            "State": 0.06303475364099502,
-            "Amenity: AC": 0.009054373906929562,
-            "Amenity: Cable or Satellite": 0.003597447127740767,
-            "Amenity: Clubhouse": 0.0036234666661201223,
-            "Amenity: Dishwasher": 0.006643452498507172,
-            "Amenity: Fireplace": 0.002389049554071625,
-            "Amenity: Garbage Disposal": 0.0019058445426715879,
-            "Amenity: Gym": 0.010746346550073657,
-            "Amenity: Internet Access": 0.0033793109330358517,
-            "Amenity: Parking": 0.010753211306917717,
-            "Amenity: Patio/Deck": 0.006600797069548427,
-            "Amenity: Playground": 0.008640566521874568,
-            "Amenity: Pool": 0.010776891779296173,
-            "Amenity: Refrigerator": 0.00967520407084258,
-            "Amenity: Storage": 0.008543010739139302,
-            "Amenity: Tennis": 0.0013646340369276998,
-            "Amenity: Washer Dryer": 0.009943355050695775,
-            "Amenity: Wood Floors": 0.0037290110171419137
+            "Bedrooms": 0.05531538602991874,
+            "Bathrooms": 0.10607410911604485,
+            "Square footage": 0.35308692919590107,
+            "Distance from campus": 0.23178898923012564,
+            "Amenity count": 0.028795418343880566,
+            "Amenities not listed": 0.003894369603274263,
+            "Pet policy": 0.024680812557120048,
+            "Chicago metro": 0.02537774268416464,
+            "State": 0.060946932059111815,
+            "Amenity: AC": 0.008625575242350395,
+            "Amenity: Cable or Satellite": 0.003407687080943384,
+            "Amenity: Clubhouse": 0.003593792148565653,
+            "Amenity: Dishwasher": 0.006995302838644074,
+            "Amenity: Fireplace": 0.0025504893051629595,
+            "Amenity: Garbage Disposal": 0.0019468717397939752,
+            "Amenity: Gym": 0.009416912093486864,
+            "Amenity: Internet Access": 0.0033531070742435546,
+            "Amenity: Parking": 0.01084211787568068,
+            "Amenity: Patio/Deck": 0.007094350307682619,
+            "Amenity: Playground": 0.008007700512832264,
+            "Amenity: Pool": 0.010129624791624233,
+            "Amenity: Refrigerator": 0.009828388887268271,
+            "Amenity: Storage": 0.008304930145251514,
+            "Amenity: Tennis": 0.0011178650966584115,
+            "Amenity: Washer Dryer": 0.010849096721017856,
+            "Amenity: Wood Floors": 0.0039754993192518155
           }
         }
       }
@@ -1186,684 +1218,725 @@
       "exclude_flagged": false,
       "train_rows": 9581,
       "test_rows": 2396,
-      "baseline_value": 1113.1719027241415,
+      "baseline_value": 1117.9661830706607,
       "baseline": {
         "held_out_all": {
-          "rmse": 612.830510271373,
-          "mae": 383.43938498025534,
-          "r2": -0.000608075743308012,
+          "rmse": 531.8546489530456,
+          "mae": 379.74362452014884,
+          "r2": -0.0002774689402966768,
           "rows": 2396
         },
         "held_out_unflagged": {
-          "rmse": 619.7325371558385,
-          "mae": 384.7238653494461,
-          "r2": -0.001108309907467575,
-          "rows": 2300
+          "rmse": 534.055736419592,
+          "mae": 379.5671907023993,
+          "r2": -7.768247412953677e-05,
+          "rows": 2306
         },
         "chicago_metro": {
-          "rmse": 1565.9725798253253,
-          "mae": 816.8773752159946,
-          "r2": -0.2632097354240115,
-          "rows": 144
+          "rmse": 864.187211824867,
+          "mae": 529.8804277944081,
+          "r2": -0.2540568637055389,
+          "rows": 169
         },
         "outside_chicago_metro": {
-          "rmse": 492.7168581716285,
-          "mae": 355.7239895122507,
-          "r2": -0.0036305904449989157,
-          "rows": 2252
+          "rmse": 497.65616022465986,
+          "mae": 368.350216458474,
+          "r2": -0.006194678563648859,
+          "rows": 2227
         },
         "near_campus": {
-          "rmse": 1666.0265110309592,
-          "mae": 907.8252023344006,
-          "r2": -0.3356990947848153,
-          "rows": 129
+          "rmse": 979.3970493963038,
+          "mae": 610.771681883622,
+          "r2": -0.4440511348931937,
+          "rows": 126
         }
       },
       "models": {
         "linear": {
           "cross_validation": {
             "rmse": {
-              "mean": 380.966793046637,
-              "std": 10.97256733904576
+              "mean": 392.86334850645324,
+              "std": 30.08055193808669
             },
             "mae": {
-              "mean": 251.25763635432813,
-              "std": 3.967697849827022
+              "mean": 253.90363414593395,
+              "std": 8.642125103030128
             },
             "r2": {
-              "mean": 0.47890998739781676,
-              "std": 0.014187868826042109
+              "mean": 0.48046225506213897,
+              "std": 0.03194712759948577
             }
           },
           "evaluation": {
             "held_out_all": {
-              "rmse": 418.1509836299589,
-              "mae": 254.1046482761798,
-              "r2": 0.5341463619894313,
+              "rmse": 381.9262647000658,
+              "mae": 252.46297288816976,
+              "r2": 0.4841854151713486,
               "rows": 2396
             },
             "held_out_unflagged": {
-              "rmse": 422.22728775571903,
-              "mae": 255.6447117611872,
-              "r2": 0.5353081397236205,
-              "rows": 2300
+              "rmse": 382.27338183836486,
+              "mae": 252.53227016217895,
+              "r2": 0.48760051518252834,
+              "rows": 2306
             },
             "chicago_metro": {
-              "rmse": 954.5693846370524,
-              "mae": 550.5967431043232,
-              "r2": 0.5306226159266412,
-              "rows": 144
+              "rmse": 586.1521524189313,
+              "mae": 412.36679042803206,
+              "r2": 0.4230711100449501,
+              "rows": 169
             },
             "outside_chicago_metro": {
-              "rmse": 357.44305899414724,
-              "mae": 235.14600633335004,
-              "r2": 0.4718068280107983,
-              "rows": 2252
+              "rmse": 361.7517605654485,
+              "mae": 240.3283769455399,
+              "r2": 0.468327063372883,
+              "rows": 2227
             },
             "near_campus": {
-              "rmse": 1009.8015871047272,
-              "mae": 578.3071804216116,
-              "r2": 0.5092990331915443,
-              "rows": 129
+              "rmse": 615.1845506518964,
+              "mae": 409.39993127708937,
+              "r2": 0.43026115572059465,
+              "rows": 126
             }
           },
           "interval_quantiles": {
             "coverage": 0.8,
             "edges": [
-              6.682161672560381,
-              6.825421827232618,
-              6.995247180538999,
-              7.1766454064271805
+              6.686308472267729,
+              6.830097484390624,
+              6.999994963864066,
+              7.177124843558016
             ],
             "limits": [
               [
-                -0.2985227564800894,
-                0.31488837857309804
+                -0.2866746374184652,
+                0.3041266627960195
               ],
               [
-                -0.30345833055525256,
-                0.37595306950045027
+                -0.2990677183991362,
+                0.37140935624427884
               ],
               [
-                -0.32903380638796526,
-                0.3519285749843859
+                -0.3412676982392133,
+                0.34583836669152923
               ],
               [
-                -0.36532994583686706,
-                0.3742167163177301
+                -0.35519410057921347,
+                0.378150231592576
               ],
               [
-                -0.38477372949278393,
-                0.4507172685972833
+                -0.38676775751977016,
+                0.45106354410905425
               ]
             ]
           },
-          "interval_coverage_held_out": 0.8138564273789649,
-          "interval_median_width": 697.0549897396932,
-          "interval_median_relative_width": 0.7181181321811039,
+          "interval_coverage_held_out": 0.7900667779632721,
+          "interval_coverage_by_flag": {
+            "unflagged": {
+              "rows": 2306,
+              "coverage": 0.7940156114483955,
+              "rmse": 382.27338183836486,
+              "mae": 252.53227016217895,
+              "r2": 0.48760051518252834
+            },
+            "flagged": {
+              "rows": 90,
+              "coverage": 0.6888888888888889,
+              "rmse": 372.9221727298669,
+              "mae": 250.68742273411328,
+              "r2": 0.3361116945991932
+            }
+          },
+          "interval_median_width": 689.5414752579568,
+          "interval_median_relative_width": 0.7082672330458331,
           "error_by_price": [
             {
-              "band": "$325 to $730",
-              "rows": 482,
-              "mae": 178.47966859759956,
-              "median_percent_error": 0.24523663620384972,
-              "coverage": 0.6929460580912863
-            },
-            {
-              "band": "$730 to $895",
-              "rows": 488,
-              "mae": 153.37148669000442,
-              "median_percent_error": 0.1394822095990607,
-              "coverage": 0.9057377049180327
-            },
-            {
-              "band": "$895 to $1,095",
+              "band": "$288 to $717",
               "rows": 481,
-              "mae": 162.71376041008816,
-              "median_percent_error": 0.1368222985149058,
-              "coverage": 0.9251559251559252
+              "mae": 183.47636221736968,
+              "median_percent_error": 0.27515149347610274,
+              "coverage": 0.6340956340956341
             },
             {
-              "band": "$1,095 to $1,410",
-              "rows": 466,
-              "mae": 207.14282399892602,
-              "median_percent_error": 0.1379308172468423,
-              "coverage": 0.8798283261802575
+              "band": "$717 to $885",
+              "rows": 482,
+              "mae": 153.04041079550865,
+              "median_percent_error": 0.13758611336189025,
+              "coverage": 0.8713692946058091
             },
             {
-              "band": "$1,410 to $15,000",
-              "rows": 479,
-              "mae": 570.2888867645298,
-              "median_percent_error": 0.25546636933134736,
-              "coverage": 0.6659707724425887
+              "band": "$885 to $1,095",
+              "rows": 480,
+              "mae": 161.84637344287938,
+              "median_percent_error": 0.13788600031136647,
+              "coverage": 0.9104166666666667
+            },
+            {
+              "band": "$1,095 to $1,415",
+              "rows": 477,
+              "mae": 209.71743264008313,
+              "median_percent_error": 0.15548221892134997,
+              "coverage": 0.8846960167714885
+            },
+            {
+              "band": "$1,415 to $6,995",
+              "rows": 476,
+              "mae": 557.0634457734517,
+              "median_percent_error": 0.2492381499635206,
+              "coverage": 0.6491596638655462
             }
           ],
           "coverage_by_predicted_band": [
             {
-              "band": "under $798",
-              "rows": 462,
-              "coverage": 0.8658008658008658
+              "band": "under $801",
+              "rows": 481,
+              "coverage": 0.7754677754677755
             },
             {
-              "band": "$798 to $921",
-              "rows": 483,
-              "coverage": 0.7867494824016563
+              "band": "$801 to $925",
+              "rows": 491,
+              "coverage": 0.7535641547861507
             },
             {
-              "band": "$921 to $1,091",
-              "rows": 500,
-              "coverage": 0.794
+              "band": "$925 to $1,097",
+              "rows": 495,
+              "coverage": 0.8141414141414142
             },
             {
-              "band": "$1,091 to $1,309",
-              "rows": 490,
-              "coverage": 0.8061224489795918
+              "band": "$1,097 to $1,309",
+              "rows": 472,
+              "coverage": 0.8008474576271186
             },
             {
               "band": "$1,309 and up",
-              "rows": 461,
-              "coverage": 0.8199566160520607
+              "rows": 457,
+              "coverage": 0.8074398249452954
             }
           ],
-          "abs_error_vs_prediction_spearman": 0.342419152386446,
+          "abs_error_vs_prediction_spearman": 0.34242347333749407,
           "permutation_importance": {
-            "Bedrooms": -3.1852463089091203,
-            "Bathrooms": 70.8705045300551,
-            "Square footage": 129.15005959554824,
-            "Distance from campus": 16.71253283376516,
-            "Amenity count": 118.57999549199155,
-            "Amenities not listed": 3.7600129156828643,
-            "Pet policy": -0.0967233491576394,
-            "Chicago metro": 70.20806811028898,
-            "State": 26.383389592374364,
-            "Amenity: AC": 11.999208195758502,
-            "Amenity: Cable or Satellite": 3.5981242153279367,
-            "Amenity: Clubhouse": 9.173764377449913,
-            "Amenity: Dishwasher": 1.2529905945679958,
-            "Amenity: Fireplace": 2.8387971163130032,
-            "Amenity: Garbage Disposal": 2.454328845727969,
-            "Amenity: Gym": -0.11294373081524327,
-            "Amenity: Internet Access": 0.12281819886933362,
-            "Amenity: Parking": 0.9191713479221335,
-            "Amenity: Patio/Deck": 7.736475239869094,
-            "Amenity: Playground": 11.824467494483212,
-            "Amenity: Pool": 4.155778471799033,
-            "Amenity: Refrigerator": 15.656833864186751,
-            "Amenity: Storage": 1.093366904242589,
-            "Amenity: Tennis": 3.4525694406495746,
-            "Amenity: Washer Dryer": 3.43008090524321,
-            "Amenity: Wood Floors": 2.4907271735016137
+            "Bedrooms": 2.045140515374226,
+            "Bathrooms": 52.84974991432087,
+            "Square footage": 108.27498922968343,
+            "Distance from campus": 5.766364535251421,
+            "Amenity count": 100.09626793023077,
+            "Amenities not listed": 6.7222788030275185,
+            "Pet policy": 1.5332610330146508,
+            "Chicago metro": 48.527681181883395,
+            "State": 31.948191375644523,
+            "Amenity: AC": 9.628872498359476,
+            "Amenity: Cable or Satellite": 2.187456137476886,
+            "Amenity: Clubhouse": 8.538878756898338,
+            "Amenity: Dishwasher": 0.9144322670892848,
+            "Amenity: Elevator": 0.36968907124442013,
+            "Amenity: Fireplace": 2.481034882594122,
+            "Amenity: Garbage Disposal": 0.6727667239366838,
+            "Amenity: Gym": 0.06131075055674273,
+            "Amenity: Internet Access": -0.011812476722093379,
+            "Amenity: Parking": 1.715299456626815,
+            "Amenity: Patio/Deck": 6.142100407244778,
+            "Amenity: Playground": 9.243184589182784,
+            "Amenity: Pool": 2.917435334653726,
+            "Amenity: Refrigerator": 13.257520693463334,
+            "Amenity: Storage": 0.298088563481258,
+            "Amenity: Tennis": 3.334612047563246,
+            "Amenity: Washer Dryer": 2.8517318798817994,
+            "Amenity: Wood Floors": 2.5173880925571326
           },
           "dollar_effects": [
             {
               "feature": "bedrooms",
               "change": "one more bedroom, same square footage",
-              "coefficient": -0.03601618158944361,
-              "dollars": -34.52630822448435
+              "coefficient": -0.035646464299237964,
+              "dollars": -34.248201991886695
             },
             {
               "feature": "bathrooms",
               "change": "one more bathroom",
-              "coefficient": 0.1844552899447664,
-              "dollars": 197.70169629324084
+              "coefficient": 0.18448828613642343,
+              "dollars": 198.14563040645206
             },
             {
               "feature": "log_square_feet",
               "change": "10% more square footage",
-              "coefficient": 0.49206432243276776,
-              "dollars": 46.86349948405696
+              "coefficient": 0.48267453271208466,
+              "dollars": 46.04266168622108
             },
             {
               "feature": "distance_from_campus_miles",
               "change": "10 more miles from campus",
-              "coefficient": -0.000317752080140246,
-              "dollars": -3.096338357182736
+              "coefficient": -0.00026864897871714836,
+              "dollars": -2.6238609459533415
             },
             {
               "feature": "amenities_unknown",
               "change": "no amenity list in the listing",
-              "coefficient": 0.09404710237368916,
-              "dollars": 96.24481610173524
+              "coefficient": 0.09036294101417312,
+              "dollars": 92.49090402075456
             },
             {
               "feature": "amenity_count",
               "change": "one more listed amenity of any kind",
-              "coefficient": 0.07278342927212214,
-              "dollars": 73.68564822545426
+              "coefficient": 0.06358269259255842,
+              "dollars": 64.2033560480905
             },
             {
               "feature": "amenity_ac",
               "change": "AC listed, which also adds one to the amenity count",
-              "coefficient": -0.17128642323789933,
-              "dollars": -91.55565200854548
+              "coefficient": -0.1728691176852635,
+              "dollars": -101.24881119473417
             },
             {
               "feature": "amenity_cable_or_satellite",
               "change": "Cable or Satellite listed, which also adds one to the amenity count",
-              "coefficient": -0.08866829480386408,
-              "dollars": -15.38114165129845
+              "coefficient": -0.07591753767193421,
+              "dollars": -11.989382883990928
             },
             {
               "feature": "amenity_clubhouse",
               "change": "Clubhouse listed, which also adds one to the amenity count",
-              "coefficient": -0.1260228419031461,
-              "dollars": -50.602686146196206
+              "coefficient": -0.11945957070045232,
+              "dollars": -53.14886268687169
             },
             {
               "feature": "amenity_dishwasher",
               "change": "Dishwasher listed, which also adds one to the amenity count",
-              "coefficient": -0.04261824399239955,
-              "dollars": 29.889769598906373
+              "coefficient": -0.03840338176547611,
+              "dollars": 24.93800939441344
+            },
+            {
+              "feature": "amenity_elevator",
+              "change": "Elevator listed, which also adds one to the amenity count",
+              "coefficient": 0.05530703594595762,
+              "dollars": 123.46831286831025
             },
             {
               "feature": "amenity_fireplace",
               "change": "Fireplace listed, which also adds one to the amenity count",
-              "coefficient": -0.08148364026599081,
-              "dollars": -8.4545743100885
+              "coefficient": -0.06573965502104237,
+              "dollars": -2.1072358238167723
             },
             {
               "feature": "amenity_garbage_disposal",
               "change": "Garbage Disposal listed, which also adds one to the amenity count",
-              "coefficient": -0.05420105166546089,
-              "dollars": 18.30595789698344
+              "coefficient": -0.04878258672738211,
+              "dollars": 14.582146012900633
             },
             {
               "feature": "amenity_gym",
               "change": "Gym listed, which also adds one to the amenity count",
-              "coefficient": 0.01586082535955678,
-              "dollars": 90.46726229421007
+              "coefficient": 0.01680173216858999,
+              "dollars": 81.86211112057991
             },
             {
               "feature": "amenity_internet_access",
               "change": "Internet Access listed, which also adds one to the amenity count",
-              "coefficient": -0.009283702370566608,
-              "dollars": 63.98577412369567
+              "coefficient": 0.00339954920954311,
+              "dollars": 67.75240681167413
             },
             {
               "feature": "amenity_parking",
               "change": "Parking listed, which also adds one to the amenity count",
-              "coefficient": 0.02645728085036697,
-              "dollars": 101.82812128565557
+              "coefficient": 0.03499994304823869,
+              "dollars": 101.32627463097936
             },
             {
               "feature": "amenity_patio_deck",
               "change": "Patio/Deck listed, which also adds one to the amenity count",
-              "coefficient": -0.08609966125857318,
-              "dollars": -12.910492089253378
+              "coefficient": -0.08843863879849168,
+              "dollars": -24.009489981708548
             },
             {
               "feature": "amenity_playground",
               "change": "Playground listed, which also adds one to the amenity count",
-              "coefficient": -0.21107481155446903,
-              "dollars": -126.05537174694844
+              "coefficient": -0.19777518442237546,
+              "dollars": -122.8155486824406
             },
             {
               "feature": "amenity_pool",
               "change": "Pool listed, which also adds one to the amenity count",
-              "coefficient": -0.0675128678607397,
-              "dollars": 5.157647847928704
+              "coefficient": -0.056960809352031544,
+              "dollars": 6.497691543329957
             },
             {
               "feature": "amenity_refrigerator",
               "change": "Refrigerator listed, which also adds one to the amenity count",
-              "coefficient": -0.1687196361334886,
-              "dollars": -89.28255563232402
+              "coefficient": -0.15541263758016585,
+              "dollars": -85.8094551705114
             },
             {
               "feature": "amenity_storage",
               "change": "Storage listed, which also adds one to the amenity count",
-              "coefficient": -0.04098664974416438,
-              "dollars": 31.532313179287193
+              "coefficient": -0.029216363610298047,
+              "dollars": 34.19447364307905
             },
             {
               "feature": "amenity_tennis",
               "change": "Tennis listed, which also adds one to the amenity count",
-              "coefficient": -0.13595779735828437,
-              "dollars": -59.750948202748646
+              "coefficient": -0.12124305240654008,
+              "dollars": -54.79684775868345
             },
             {
               "feature": "amenity_washer_dryer",
               "change": "Washer Dryer listed, which also adds one to the amenity count",
-              "coefficient": -0.06397666270921516,
-              "dollars": 8.633364378143668
+              "coefficient": -0.052868522285381685,
+              "dollars": 10.534793569735989
             },
             {
               "feature": "amenity_wood_floors",
               "change": "Wood Floors listed, which also adds one to the amenity count",
-              "coefficient": -0.10551840519854261,
-              "dollars": -31.43206576863959
+              "coefficient": -0.10186307886484525,
+              "dollars": -36.7306998017967
             },
             {
               "feature": "pets_unknown",
               "change": "pet policy not stated",
-              "coefficient": -0.0787894311665614,
-              "dollars": -73.94710951350896
+              "coefficient": -0.09298556111065395,
+              "dollars": -86.83988944104335
             },
             {
               "feature": "pets_none_allowed",
               "change": "explicitly no pets",
-              "coefficient": -0.06322252744744515,
-              "dollars": -59.79507310933706
+              "coefficient": -0.07572679502487266,
+              "dollars": -71.32607599249107
             },
             {
               "feature": "pets_cats",
               "change": "cats allowed",
-              "coefficient": -0.1322846174869667,
-              "dollars": -120.93459000719251
+              "coefficient": -0.13734022487936143,
+              "dollars": -125.50320880585012
             },
             {
               "feature": "pets_dogs",
               "change": "dogs allowed",
-              "coefficient": 0.07384327257069215,
-              "dollars": 74.7987402727129
+              "coefficient": 0.06977266769921632,
+              "dollars": 70.67457656256899
             },
             {
               "feature": "is_chicago_metro",
-              "change": "inside the Chicago metro rather than elsewhere in Illinois",
-              "coefficient": 0.432970282440489,
-              "dollars": 528.8264709691248
+              "change": "within 50 miles of downtown Chicago rather than farther away",
+              "coefficient": 0.4395834267597905,
+              "dollars": 539.9152051260436
             },
             {
               "feature": "state_IA",
               "change": "in IA rather than OH",
-              "coefficient": -0.07740765758498393,
-              "dollars": -72.69981511948285
+              "coefficient": -0.08261077155223516,
+              "dollars": -77.54616396981818
             },
             {
               "feature": "state_IL",
               "change": "in IL rather than OH",
-              "coefficient": -0.033821790955093134,
-              "dollars": -32.45807875100911
+              "coefficient": -0.05676378877013714,
+              "dollars": -53.96875938023786
             },
             {
               "feature": "state_IN",
               "change": "in IN rather than OH",
-              "coefficient": -0.09380694745833404,
-              "dollars": -87.39249267299574
+              "coefficient": -0.11044885164070817,
+              "dollars": -102.26737793339213
             },
             {
               "feature": "state_KS",
               "change": "in KS rather than OH",
-              "coefficient": -0.12190585433048154,
-              "dollars": -112.01385561622861
+              "coefficient": -0.12832233472218357,
+              "dollars": -117.78071843273233
             },
             {
               "feature": "state_MI",
               "change": "in MI rather than OH",
-              "coefficient": 0.10474804589210221,
-              "dollars": 107.78045836606984
+              "coefficient": 0.10105090197705961,
+              "dollars": 103.99362985784887
             },
             {
               "feature": "state_MN",
               "change": "in MN rather than OH",
-              "coefficient": 0.32470711791085144,
-              "dollars": 374.4183392077596
+              "coefficient": 0.305736437515365,
+              "dollars": 349.7567028277676
             },
             {
               "feature": "state_MO",
               "change": "in MO rather than OH",
-              "coefficient": -0.007044558681727856,
-              "dollars": -6.85132864648144
+              "coefficient": -0.005994518336099788,
+              "dollars": -5.845102143448308
             },
             {
               "feature": "state_ND",
               "change": "in ND rather than OH",
-              "coefficient": -0.03936910768253439,
-              "dollars": -37.67771376429389
+              "coefficient": -0.06414010287456019,
+              "dollars": -60.75962747439147
             },
             {
               "feature": "state_NE",
               "change": "in NE rather than OH",
-              "coefficient": -0.06930576914252612,
-              "dollars": -65.35165098326407
+              "coefficient": -0.07763727708180157,
+              "dollars": -73.05660665554115
             },
             {
               "feature": "state_SD",
               "change": "in SD rather than OH",
-              "coefficient": -0.1023390708789446,
-              "dollars": -94.94194935174396
+              "coefficient": -0.11271694547272891,
+              "dollars": -104.25137090038226
             },
             {
               "feature": "state_WI",
               "change": "in WI rather than OH",
-              "coefficient": 0.1295134589324955,
-              "dollars": 134.9558449667804
+              "coefficient": 0.1306933133627519,
+              "dollars": 136.5466211471869
             }
           ]
         },
         "forest": {
           "cross_validation": {
             "rmse": {
-              "mean": 293.2183345867278,
-              "std": 16.85083689934239
+              "mean": 313.4459728309642,
+              "std": 55.228800177378155
             },
             "mae": {
-              "mean": 172.86853553561798,
-              "std": 5.349899171457584
+              "mean": 174.92682198661254,
+              "std": 10.232992237097033
             },
             "r2": {
-              "mean": 0.6917478314969344,
-              "std": 0.016588281608178452
+              "mean": 0.6734460532026075,
+              "std": 0.052845020467695535
             }
           },
           "evaluation": {
             "held_out_all": {
-              "rmse": 379.54712106338326,
-              "mae": 172.30252249155623,
-              "r2": 0.6161914465469903,
+              "rmse": 278.81264880373817,
+              "mae": 161.22169926852433,
+              "r2": 0.7251096389421701,
               "rows": 2396
             },
             "held_out_unflagged": {
-              "rmse": 384.9710113148341,
-              "mae": 173.3030841242623,
-              "r2": 0.6136966039169729,
-              "rows": 2300
+              "rmse": 280.326944485636,
+              "mae": 161.04813075749914,
+              "r2": 0.7244564471955335,
+              "rows": 2306
             },
             "chicago_metro": {
-              "rmse": 1095.3119532156654,
-              "mae": 388.6074654031804,
-              "r2": 0.38200805872249344,
-              "rows": 144
+              "rmse": 446.63064683931907,
+              "mae": 242.82769645255317,
+              "r2": 0.6650356414109475,
+              "rows": 169
             },
             "outside_chicago_metro": {
-              "rmse": 276.68443064403397,
-              "mae": 158.47130056470286,
-              "r2": 0.6835183824650244,
-              "rows": 2252
+              "rmse": 261.7209268451514,
+              "mae": 155.02887774894603,
+              "r2": 0.72170836860852,
+              "rows": 2227
             },
             "near_campus": {
-              "rmse": 1161.008241016852,
-              "mae": 422.3276358406909,
-              "r2": 0.35134253474387844,
-              "rows": 129
+              "rmse": 495.40672257093405,
+              "mae": 262.7070046762349,
+              "r2": 0.6305218326986732,
+              "rows": 126
             }
           },
           "interval_quantiles": {
             "coverage": 0.8,
             "edges": [
-              6.656996003092645,
-              6.813425013386538,
-              6.985552978733211,
-              7.190474240918096
+              6.661195291147506,
+              6.8172789515555925,
+              6.987017206026573,
+              7.192340685241509
             ],
             "limits": [
               [
-                -0.23188889455389242,
-                0.1721105267660028
+                -0.22458476001290165,
+                0.16428015388872375
               ],
               [
-                -0.2314985190990777,
-                0.20955463507997463
+                -0.2316035978734381,
+                0.2058547260386181
               ],
               [
-                -0.23339510193553809,
-                0.270926192737039
+                -0.2515692347428824,
+                0.24746975688713135
               ],
               [
-                -0.24833982587164055,
-                0.2395722757683858
+                -0.24148473123032016,
+                0.24440161722317066
               ],
               [
-                -0.2363948238881891,
-                0.30527520264117813
+                -0.23807145997542317,
+                0.3110225525551735
               ]
             ]
           },
-          "interval_coverage_held_out": 0.8209515859766278,
-          "interval_median_width": 515.4653621476643,
-          "interval_median_relative_width": 0.490610720691443,
+          "interval_coverage_held_out": 0.8109348914858097,
+          "interval_coverage_by_flag": {
+            "unflagged": {
+              "rows": 2306,
+              "coverage": 0.8152645273200347,
+              "rmse": 280.3269444856359,
+              "mae": 161.04813075749914,
+              "r2": 0.7244564471955335
+            },
+            "flagged": {
+              "rows": 90,
+              "coverage": 0.7,
+              "rmse": 236.73210412322118,
+              "mae": 165.66891022879258,
+              "r2": 0.7324697328633778
+            }
+          },
+          "interval_median_width": 491.9825959047417,
+          "interval_median_relative_width": 0.491396238586502,
           "error_by_price": [
             {
-              "band": "$325 to $730",
-              "rows": 482,
-              "mae": 119.40455674138573,
-              "median_percent_error": 0.12805881206910597,
-              "coverage": 0.7385892116182573
-            },
-            {
-              "band": "$730 to $895",
-              "rows": 488,
-              "mae": 93.7089912257871,
-              "median_percent_error": 0.07042318192041896,
-              "coverage": 0.8647540983606558
-            },
-            {
-              "band": "$895 to $1,095",
+              "band": "$288 to $717",
               "rows": 481,
-              "mae": 103.07516190765918,
-              "median_percent_error": 0.07080320002319036,
-              "coverage": 0.8877338877338877
+              "mae": 112.51165313779956,
+              "median_percent_error": 0.13790848729709854,
+              "coverage": 0.6964656964656964
             },
             {
-              "band": "$1,095 to $1,410",
-              "rows": 466,
-              "mae": 140.1568278685173,
-              "median_percent_error": 0.08678391528449587,
-              "coverage": 0.8905579399141631
+              "band": "$717 to $885",
+              "rows": 482,
+              "mae": 91.64301380655128,
+              "median_percent_error": 0.0694133424127395,
+              "coverage": 0.8796680497925311
             },
             {
-              "band": "$1,410 to $15,000",
-              "rows": 479,
-              "mae": 406.39170179107214,
-              "median_percent_error": 0.14675296134986796,
-              "coverage": 0.7244258872651357
+              "band": "$885 to $1,095",
+              "rows": 480,
+              "mae": 98.94180095231242,
+              "median_percent_error": 0.07072837106718549,
+              "coverage": 0.8875
+            },
+            {
+              "band": "$1,095 to $1,415",
+              "rows": 477,
+              "mae": 139.86939479670573,
+              "median_percent_error": 0.08271182694785881,
+              "coverage": 0.8679245283018868
+            },
+            {
+              "band": "$1,415 to $6,995",
+              "rows": 476,
+              "mae": 365.09955432396316,
+              "median_percent_error": 0.14187565702254712,
+              "coverage": 0.7226890756302521
             }
           ],
           "coverage_by_predicted_band": [
             {
-              "band": "under $778",
-              "rows": 476,
-              "coverage": 0.8466386554621849
+              "band": "under $781",
+              "rows": 533,
+              "coverage": 0.7879924953095685
             },
             {
-              "band": "$778 to $910",
-              "rows": 459,
-              "coverage": 0.8300653594771242
+              "band": "$781 to $913",
+              "rows": 437,
+              "coverage": 0.8009153318077803
             },
             {
-              "band": "$910 to $1,081",
-              "rows": 496,
-              "coverage": 0.8165322580645161
+              "band": "$913 to $1,082",
+              "rows": 471,
+              "coverage": 0.8174097664543525
             },
             {
-              "band": "$1,081 to $1,327",
-              "rows": 483,
-              "coverage": 0.8115942028985508
+              "band": "$1,082 to $1,329",
+              "rows": 510,
+              "coverage": 0.8254901960784313
             },
             {
-              "band": "$1,327 and up",
-              "rows": 482,
-              "coverage": 0.8008298755186722
+              "band": "$1,329 and up",
+              "rows": 445,
+              "coverage": 0.8247191011235955
             }
           ],
-          "abs_error_vs_prediction_spearman": 0.3793294629981507,
+          "abs_error_vs_prediction_spearman": 0.33538506958235753,
           "permutation_importance": {
-            "Bedrooms": 34.62417663340544,
-            "Bathrooms": 93.28557539318292,
-            "Square footage": 162.98101002095422,
-            "Distance from campus": 113.4760290207569,
-            "Amenity count": 6.791041233907833,
-            "Amenities not listed": 0.4054198770599783,
-            "Pet policy": 6.646054490735798,
-            "Chicago metro": 27.170179857340646,
-            "State": 25.754916201027005,
-            "Amenity: AC": 4.365291091084498,
-            "Amenity: Cable or Satellite": 0.8528284211095638,
-            "Amenity: Clubhouse": 0.7989731271611049,
-            "Amenity: Dishwasher": 3.3544863224018284,
-            "Amenity: Fireplace": 0.34150836113988137,
-            "Amenity: Garbage Disposal": 0.1359476051633351,
-            "Amenity: Gym": 2.912308585596145,
-            "Amenity: Internet Access": 0.6305347672111224,
-            "Amenity: Parking": 3.1884357756960298,
-            "Amenity: Patio/Deck": 2.6669622786350486,
-            "Amenity: Playground": 3.5040596014177368,
-            "Amenity: Pool": 5.345568976371112,
-            "Amenity: Refrigerator": 7.4472722714570185,
-            "Amenity: Storage": 4.2661281428807225,
-            "Amenity: Tennis": 0.11760568657873591,
-            "Amenity: Washer Dryer": 2.6095941091078316,
-            "Amenity: Wood Floors": 0.9779249200127083
+            "Bedrooms": 38.733658325461036,
+            "Bathrooms": 105.11192315097169,
+            "Square footage": 203.51187591086904,
+            "Distance from campus": 131.49506038102984,
+            "Amenity count": 10.54502867431288,
+            "Amenities not listed": 1.1976051567001946,
+            "Pet policy": 9.289044059648507,
+            "Chicago metro": 13.825171054210443,
+            "State": 36.34450301054907,
+            "Amenity: AC": 6.49238430003669,
+            "Amenity: Cable or Satellite": 0.7371427749793383,
+            "Amenity: Clubhouse": 1.4354214194545534,
+            "Amenity: Dishwasher": 3.379155808515327,
+            "Amenity: Elevator": 3.275266321399988,
+            "Amenity: Fireplace": 0.4668939328559077,
+            "Amenity: Garbage Disposal": 0.09159590229006653,
+            "Amenity: Gym": 3.1136591338115864,
+            "Amenity: Internet Access": 0.8670634457697133,
+            "Amenity: Parking": 6.874079013943344,
+            "Amenity: Patio/Deck": 3.9910955397108863,
+            "Amenity: Playground": 4.402343309827404,
+            "Amenity: Pool": 5.334395851206511,
+            "Amenity: Refrigerator": 7.626315139700057,
+            "Amenity: Storage": 9.400247961854927,
+            "Amenity: Tennis": 0.25923240588841734,
+            "Amenity: Washer Dryer": 4.295266011920694,
+            "Amenity: Wood Floors": 1.0988077441602286
           },
           "impurity_importance": {
-            "Bedrooms": 0.05495951963517597,
-            "Bathrooms": 0.09701651122503968,
-            "Square footage": 0.3557263260270815,
-            "Distance from campus": 0.22732939337479574,
-            "Amenity count": 0.02875252521636883,
-            "Amenities not listed": 0.003776657742578291,
-            "Pet policy": 0.024998721625451727,
-            "Chicago metro": 0.027660827827371105,
-            "State": 0.06848989695023733,
-            "Amenity: AC": 0.00940328261398302,
-            "Amenity: Cable or Satellite": 0.0035005269426599175,
-            "Amenity: Clubhouse": 0.0036251107176871315,
-            "Amenity: Dishwasher": 0.006756201468372015,
-            "Amenity: Fireplace": 0.002342586668191376,
-            "Amenity: Garbage Disposal": 0.0018428387637908711,
-            "Amenity: Gym": 0.010053313329218787,
-            "Amenity: Internet Access": 0.0035587552213409567,
-            "Amenity: Parking": 0.010472014659773592,
-            "Amenity: Patio/Deck": 0.006654461298652967,
-            "Amenity: Playground": 0.007747820445318438,
-            "Amenity: Pool": 0.011154547480338166,
-            "Amenity: Refrigerator": 0.010276286571636413,
-            "Amenity: Storage": 0.008481623718032991,
-            "Amenity: Tennis": 0.001303449892572125,
-            "Amenity: Washer Dryer": 0.010405028483681019,
-            "Amenity: Wood Floors": 0.003711772100650223
+            "Bedrooms": 0.051776033833716574,
+            "Bathrooms": 0.09633999231641781,
+            "Square footage": 0.3571579317650782,
+            "Distance from campus": 0.22711390772606754,
+            "Amenity count": 0.029121874156519262,
+            "Amenities not listed": 0.003857890958332164,
+            "Pet policy": 0.02446088352562499,
+            "Chicago metro": 0.02642956499873169,
+            "State": 0.06788417995645078,
+            "Amenity: AC": 0.009005753073644086,
+            "Amenity: Cable or Satellite": 0.0034638142733813375,
+            "Amenity: Clubhouse": 0.003656570648098958,
+            "Amenity: Dishwasher": 0.00683325091560621,
+            "Amenity: Elevator": 0.005824322415150317,
+            "Amenity: Fireplace": 0.0025709111769544545,
+            "Amenity: Garbage Disposal": 0.0018307244540604719,
+            "Amenity: Gym": 0.00852731035050561,
+            "Amenity: Internet Access": 0.0036660333605278827,
+            "Amenity: Parking": 0.010497884433620833,
+            "Amenity: Patio/Deck": 0.007188068961793972,
+            "Amenity: Playground": 0.00793896833647326,
+            "Amenity: Pool": 0.010469492628474374,
+            "Amenity: Refrigerator": 0.009547580653111707,
+            "Amenity: Storage": 0.00811579106488015,
+            "Amenity: Tennis": 0.0011355639012918075,
+            "Amenity: Washer Dryer": 0.011630459722458327,
+            "Amenity: Wood Floors": 0.003955240393027334
           }
         }
       }
     }
   },
   "chicago_transfer": {
-    "train_rows": 8686,
-    "chicago_rows": 655,
+    "train_rows": 8585,
+    "chicago_rows": 777,
     "baseline": {
-      "rmse": 1135.9177078785217,
-      "mae": 689.8667356261634,
-      "r2": -0.3923625586877795,
-      "rows": 655
+      "rmse": 1063.2257295997351,
+      "mae": 635.2272280600762,
+      "r2": -0.34015838060628134,
+      "rows": 777
     },
     "illinois_baseline": {
-      "rmse": 1137.5984518148593,
-      "mae": 691.6181297709924,
-      "r2": -0.3964859845950661,
-      "rows": 655
+      "rmse": 1113.3915657124012,
+      "mae": 685.821580105451,
+      "r2": -0.46960636773593833,
+      "rows": 777
     },
     "models": {
       "linear": {
-        "rmse": 1001.9681155269409,
-        "mae": 681.8563022216761,
-        "r2": -0.08334404424667885,
-        "rows": 655
+        "rmse": 988.7574263927532,
+        "mae": 668.6055089078883,
+        "r2": -0.15900334079684675,
+        "rows": 777
       },
       "forest": {
-        "rmse": 1074.7473601186475,
-        "mae": 695.5045336495255,
-        "r2": -0.24643998025501768,
-        "rows": 655
+        "rmse": 1042.3409439826007,
+        "mae": 681.1518613137,
+        "r2": -0.2880264041320346,
+        "rows": 777
       }
     }
   },

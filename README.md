@@ -135,7 +135,7 @@ Each listing in the response includes:
 | 3.1 Missing square footage examined | No missing values; see `docs/data_dictionary.md` |
 | 3.1 Amenities split into binary indicators | `src/model.py` (`amenity_*` features) |
 | 3.1 Duplicates, including reposts of the same unit, removed | `scripts/clean_data.py` (`exact_duplicate`, `repost_duplicate`) |
-| 3.1 Subset to one metro area | Changed to the Midwest with a Chicago indicator, because Chicago alone has only about 700 listings. See `reports/results_summary.md`. |
+| 3.1 Subset to one metro area | Changed to the Midwest with a Chicago indicator, because the Chicago metro alone has only about 840 listings. See `reports/results_summary.md`. |
 | 3.2 Haversine distance, price per square foot, cost per bedroom, log transforms | `src/geography.py`, `src/model.py` |
 | 3.3 EDA: distributions, correlation matrix, scatterplots, boxplots, outliers | `notebooks/eda.ipynb` |
 | 3.4 Linear regression, then random forest; coefficients in dollars and feature importance | `src/model.py`, `notebooks/rent_model.ipynb` |

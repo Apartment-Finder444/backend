@@ -8,7 +8,9 @@ All numbers come from `python -m src.model`.
 
 **Data.**
 
-- There are 11,977 Midwest listings with price, bedrooms, bathrooms and square footage. Of these, 466 are flagged and 721 are in the Chicago metro.
+- There are 11,977 Midwest listings with price, bedrooms, bathrooms and square footage.
+- 466 of them are flagged.
+- 844 are in the Chicago metro, defined as within 50 miles of downtown Chicago (41.8781, −87.6298). That covers Cook, DuPage, Kane, Lake, McHenry, Will and Kendall counties, plus a few adjoining listings in northwest Indiana and Kenosha. The earlier list of 33 named cities found only 721.
 - Cleaning followed the project proposal:
   - Weekly rents were converted to monthly.
   - Rents outside $200 to $20,000 were removed.
@@ -25,47 +27,45 @@ All numbers come from `python -m src.model`.
 
 ## Model comparison
 
+Models trained excluding flagged rows. Held-out results are on 2,306 unflagged rows.
+
 | Model | 5-fold CV RMSE | 5-fold CV MAE | 5-fold CV R² | Held-out RMSE | Held-out MAE | Held-out R² |
 |---|---|---|---|---|---|---|
-| Baseline (mean rent) | – | – | – | $620 | $386 | 0.00 |
-| Multiple linear regression | $380 ± 19 | $250 ± 9 | 0.483 ± 0.024 | $419 | $255 | 0.542 |
-| Random forest | $294 ± 21 | $173 ± 4 | 0.690 ± 0.025 | $388 | $174 | 0.608 |
+| Baseline (mean rent) | – | – | – | $534 | $381 | 0.00 |
+| Multiple linear regression | $392 ± 28 | $252 ± 9 | 0.492 ± 0.037 | $382 | $252 | 0.487 |
+| Random forest | $314 ± 54 | $175 ± 7 | 0.676 ± 0.061 | $283 | $163 | 0.720 |
 
-**One listing dominates the held-out RMSE.**
-
-- The held-out set (2,300 rows) contains a 4-bedroom, 6,000 sq ft Chicago listing at $15,000 a month. Its error alone is about $11,600.
-- Without that one listing, the random forest's held-out RMSE is about $293, in line with cross validation. MAE barely moves either way.
-- It stays in the data because it is inside the proposal's $200 to $20,000 range.
-- This is the reason cross validation and MAE are the better guides to typical error, and RMSE is reported alongside them rather than alone.
-
-**Random forest vs linear regression.**
-
-- The random forest has lower error on every measure except held-out R² in Chicago.
-- On the 130 held-out Chicago rows, linear regression gets R² 0.55 and the forest 0.36. The linear model extrapolates further for the $15,000 unit.
-- Measured by MAE, the forest still wins in Chicago: $413 against $588.
+The random forest beats linear regression and the baseline on every measure and every subset.
 
 | Held-out subset | Rows | Baseline RMSE | Linear RMSE (R²) | Forest RMSE (R²) | Forest MAE |
 |---|---|---|---|---|---|
-| Outside Chicago metro | 2,170 | $496 | $359 (0.47) | $281 (0.68) | $160 |
-| Chicago metro | 130 | $1,640 | $976 (0.55) | $1,160 (0.36) | $413 |
-| Within 25 miles of campus | 115 | $1,756 | $1,039 (0.52) | $1,238 (0.32) | $457 |
+| Outside Chicago metro | 2,149 | $499 | $362 (0.47) | $265 (0.72) | $157 |
+| Chicago metro | 157 | $883 | $593 (0.43) | $463 (0.65) | $251 |
+| Within 25 miles of campus | 117 | $1,005 | $627 (0.44) | $516 (0.62) | $276 |
 
-**Including vs excluding flagged rows.** On the same 2,300 unflagged held-out rows:
+**Outlier sensitivity.**
 
-- Linear regression: RMSE $419 without flagged rows, $422 with them.
-- Random forest: RMSE $388 without flagged rows, $385 with them.
+- The cross-validation RMSE spread for the forest (±$54) is wide because a few luxury units dominate whichever fold they fall in. The most extreme is a 4-bedroom, 6,000 sq ft Chicago listing at $15,000 a month.
+- In the previous split that unit was in the held-out set and pushed held-out RMSE to $388.
+- In this split it is in training.
+- MAE is the steadier guide to typical error.
 
-The random forest wins on cross validation either way, so the conclusions do not change. The deployed model is trained without flagged rows.
+**Including vs excluding flagged rows.** On the same 2,306 unflagged held-out rows:
 
-**Chicago metro fully held out.** Here the models are trained on non-Chicago rows only and tested on all 655 unflagged Chicago rows.
+- Linear regression: RMSE $382 trained without flagged rows, $382 with them.
+- Random forest: RMSE $283 without them, $280 with them.
+
+The random forest wins on cross validation either way, and the conclusions do not change. See the limitations section for why this comparison is not fully even-handed.
+
+**Chicago metro fully held out.** Here the models are trained on non-Chicago rows only and tested on all 777 unflagged Chicago rows.
 
 | Model | RMSE | R² |
 |---|---|---|
-| Midwest mean baseline | $1,136 | −0.39 |
-| Linear regression | $1,002 | −0.08 |
-| Random forest | $1,075 | −0.25 |
+| Midwest mean baseline | $1,063 | −0.34 |
+| Linear regression | $989 | −0.16 |
+| Random forest | $1,042 | −0.29 |
 
-Neither model beats a flat average there. The Chicago estimates depend on the roughly 520 Chicago listings the model sees in training.
+Neither model beats a flat average there. The Chicago estimates depend on the roughly 620 Chicago listings the model sees in training.
 
 ## Error and price
 
@@ -73,43 +73,54 @@ The residuals show clear heteroscedasticity (`reports/figures/residuals.png`). F
 
 | Actual rent band | MAE |
 |---|---|
-| $325 to $735 | $121 |
-| $735 to $1,415 (three middle bands) | $94 to $141 |
-| $1,415 and above | $412 |
+| $369 to $720 | $112 |
+| $720 to $1,415 (three middle bands) | $93 to $141 |
+| $1,415 and above | $367 |
 
-Percentage error is steadier, at 7% to 15% median. This is why the model works on log rent.
+Percentage error is steadier, at 7% to 14% median. This is why the model works on log rent.
 
 ## Fair rent range
 
 The deployed estimate is the random forest with an 80% prediction interval.
 
 - **How the interval is built.** It comes from out-of-fold residuals, calibrated separately in five bands of predicted rent.
-- **Coverage on held-out data.** Overall coverage is 81.2%. In every band of predicted rent it is between 80.9% and 82.0%.
-- **Width.** The median width is $511, which is 48% of the estimate.
-- **Where it misses.** Coverage is lower for listings that turn out to be unusually cheap or expensive: 72% in the bottom and top fifths of actual rent.
+- **Coverage on held-out data.** On unflagged held-out rows it is 81.5% overall, and between 79.8% and 84.3% in each band of predicted rent.
+- **Width.** The median width is $501, which is 50% of the estimate.
+- **Where it misses.** Coverage is 73% for listings that turn out to be among the cheapest or most expensive fifth.
 - **How estimates are produced.** Every listing in the app gets an out-of-fold estimate, so no listing is judged by a model that was trained on its own rent.
-- **Checking a unit you describe.** The Flask app loads the serialized model (`models/random_forest.joblib`) to price new units through `/api/estimate` and the "Is this rent fair?" panel.
+- **Checking a unit you describe.** The Flask app loads the serialized model (`models/random_forest.joblib`) for `/api/estimate`.
 
-Value labels across all 11,977 listings: 9,663 within, 1,165 below, 1,149 above.
+Coverage by flag status:
+
+| Rows | Coverage of the 80% range | Rows checked |
+|---|---|---|
+| Unflagged, deployed out-of-fold estimates | 81.2% | 11,511 |
+| Flagged, deployed out-of-fold estimates | 66.1% | 466 |
+| Unflagged, held-out set (forest MAE $163) | 81.5% | 2,306 |
+| Flagged, held-out set (forest MAE $207) | 62.2% | 90 |
+
+The range is too narrow for flagged listings: it covers about two in three instead of four in five. The app already shows a data-check note on those listings. Their ranges should be read as less reliable.
+
+Value labels across all 11,977 listings: 9,651 within, 1,173 above, 1,153 below.
 
 ## What drives rent
 
 | Feature | Linear effect at median rent | Forest importance (held-out RMSE rise when shuffled) |
 |---|---|---|
-| Square footage | +$54 per 10% more space | $154 |
-| Distance from campus | −$3 per 10 more miles | $111 |
-| Bathrooms | +$193 per extra bathroom | $87 |
-| Bedrooms (same square footage) | −$56 per extra bedroom | $36 |
-| State | MN highest, KS lowest, relative to OH | $24 |
-| Chicago metro | +$503 vs elsewhere in Illinois | $24 |
-| Amenity count | +$76 per listed amenity | $7 |
+| Square footage | +$54 per 10% more space | $192 |
+| Distance from campus | −$2 per 10 more miles | $134 |
+| Bathrooms | +$194 per extra bathroom | $108 |
+| Bedrooms (same square footage) | −$57 per extra bedroom | $38 |
+| State | MN +$322 and KS −$118, relative to OH | $32 |
+| Chicago metro | +$509 within 50 miles of downtown | $10 |
+| Amenity count | +$82 per listed amenity | $10 |
 
 **Size, bathrooms and location matter most.**
 
 - Distance ranks high in the random forest but near zero in the linear model. The forest uses it as a stand-in for which metro area and part of a state a listing is in, and a straight line in miles cannot capture that.
 - Read distance as "where in the Midwest", not as "closer to campus is cheaper".
 
-**Amenities.** Individual amenity effects are small and mixed: Parking +$98, Gym +$91, AC −$85, Playground −$119. They reflect which kinds of complexes advertise which amenities, not what an amenity is worth.
+**Amenities.** Individual amenity effects are small and mixed: Parking +$99, Gym +$83, AC −$94, Playground −$117. They reflect which kinds of complexes advertise which amenities, not what an amenity is worth.
 
 **Collinearity.** VIF is below 2.3 for every numeric predictor (`notebooks/eda.ipynb`).
 
@@ -117,16 +128,23 @@ Value labels across all 11,977 listings: 9,663 within, 1,165 below, 1,149 above.
 
 - **Data age.** The listings are from 2018 and 2019, and rents have risen substantially since. Every dollar figure, including the fair rent range, is historical. The tool is suited to comparing listings with each other, not to budgeting for the current year.
 - **Coordinate resolution.**
-  - There are 7,363 distinct coordinate pairs across 96,714 rows nationally.
+  - There are 7,360 distinct coordinate pairs across 96,699 rows nationally.
   - Neighbouring distinct coordinates are typically about 2 miles apart (median 2.15 miles).
   - Locations therefore mark areas, not buildings. Distance from campus is used only as a coarse, banded filter and score.
+  - Listings whose coordinates fall far from their stated city or state have those coordinates blanked, so they get no distance at all rather than a wrong one.
 - **Midwest scope.**
-  - The proposal planned a single metro area, but the Chicago metro has only about 700 usable listings. The model is therefore trained on 12 Midwest states, with state and a Chicago indicator.
-  - Most of the training data comes from markets far from campus. Ohio alone is 39% of it.
+  - The proposal planned a single metro area, but the Chicago metro has only about 840 usable listings. The model is therefore trained on 12 Midwest states, with state and a Chicago indicator.
+  - Ohio alone is 39% of the training data.
   - With the Chicago metro held out completely, neither model beats a flat average.
 - **Untested local accuracy near campus.**
-  - Only 115 held-out listings fall within 25 miles of campus. On them the random forest gets MAE $457 and R² 0.32, well below its Midwest-wide performance.
+  - Only 117 held-out listings fall within 25 miles of campus. On them the random forest gets MAE $276 and R² 0.62, below its Midwest-wide performance.
   - No listings from the immediate campus area have been checked against current or ground-truth rents.
   - Until they are, treat the fair rent range near campus as a rough guide.
 - **Missing fields.** 50.6% of Midwest listings have no pet policy and 18.9% have no amenity list. The match score treats these as unknown, scored neutral with lower confidence, never as negatives.
-- **Extreme listings.** A handful of luxury units, such as the $15,000 Chicago listing, sit far outside the model's range and drive RMSE. Their fair rent ranges are the least reliable in the dataset.
+- **The flagged-row comparison favours excluding flagged rows.** The shared comparison of keeping versus excluding them is scored only on unflagged held-out rows. That is the population the excluding variant was trained on.
+- **"Held-out set" means different rows for each variant.**
+  - The variant trained without flagged rows is evaluated on 2,306 unflagged rows.
+  - The variant trained with them is evaluated on 2,396 rows, which includes 90 flagged ones.
+  - Their "held-out" figures are not directly comparable. Only the shared unflagged comparison above is.
+- **Prediction intervals are tuned on unflagged rows but applied to every listing.** Their coverage on flagged listings is 62% to 66%, not 80% (see the coverage table above).
+- **Extreme listings.** A handful of luxury units sit far outside the model's typical range and swing RMSE depending on which split they land in. Their fair rent ranges are the least reliable in the dataset.

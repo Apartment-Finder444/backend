@@ -61,3 +61,35 @@ def test_rejection_reasons():
     assert reasons[5] == "ambiguous_price_period"
     assert reasons[6] == "implausible_price"
     assert reasons[7] is pd.NA
+
+
+def test_keyword_skip_uses_word_boundaries():
+    from scripts.clean_data import body_price_contradicts
+    assert body_price_contradicts(1000, "Located downtown. Rent is $12,000 for this unit.")
+    assert body_price_contradicts(1000, "New carpet throughout. Rent is $12,000 for this unit.")
+    assert body_price_contradicts(1000, "Free coffee bar. Rent is $12,000 for this unit.")
+    assert not body_price_contradicts(1000, "Pet rent is $12,000 for this unit.")
+
+
+def test_suspect_price_bounds_sit_below_the_rejection_ceiling():
+    from scripts.clean_data import PRICE_BOUNDS
+    assert all(high < PRICE_CEILING for _, high in PRICE_BOUNDS.values())
+    assert all(low >= PRICE_FLOOR for low, _ in PRICE_BOUNDS.values())
+
+
+def test_exact_duplicate_ignores_id_and_timestamp():
+    first = {**listing(id="1"), "time": "1577359415"}
+    second = {**listing(id="2"), "time": "1577359999"}
+    reasons = mark_rejections(pd.DataFrame([first, second])).tolist()
+    assert reasons[0] is pd.NA
+    assert reasons[1] == "exact_duplicate"
+
+
+def test_repost_check_compares_numbers_not_text():
+    frame = pd.DataFrame([listing(id="1", price="1500"), listing(id="2", price="1500.0", source="Other")])
+    assert repost_duplicates(frame).tolist() == [False, True]
+
+
+def test_body_contradiction_uses_monthly_price_for_weekly_listings():
+    frame = pd.DataFrame([listing(price="100", price_type="Weekly", body="Monthly rent is $4,000 for this unit.")])
+    assert mark_rejections(frame).tolist()[0] is pd.NA

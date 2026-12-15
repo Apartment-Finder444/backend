@@ -10,7 +10,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold, train_test_split
 
-from src.geography import MIDWEST_STATES, campus_distances, chicago_metro_mask
+from src.geography import CHICAGO_RADIUS_MILES, MIDWEST_STATES, campus_distances, chicago_metro_mask
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +77,8 @@ def prepare_frame(frame):
         frame["distance_from_campus_miles"] = campus_distances(frame)
     frame["amenity_list"] = frame["amenities"].map(parse_amenities) if "amenities" in frame.columns else None
     frame["amenity_count"] = frame["amenity_list"].map(lambda items: np.nan if items is None else float(len(items)))
+    if "price" not in frame.columns:
+        frame["price"] = np.nan
     frame["price_per_sqft"] = frame["price"] / frame["square_feet"].where(frame["square_feet"] > 0)
     frame["cost_per_bedroom"] = frame["price"] / frame["bedrooms"].clip(lower=1)
     flags = [column for column in FLAG_COLUMNS if column in frame.columns]
@@ -349,7 +351,7 @@ def linear_dollar_effects(model, spec):
         elif name == "amenities_unknown":
             delta, change = 1.0, "no amenity list in the listing"
         elif name == "is_chicago_metro":
-            delta, change = 1.0, "inside the Chicago metro rather than elsewhere in Illinois"
+            delta, change = 1.0, f"within {CHICAGO_RADIUS_MILES:.0f} miles of downtown Chicago rather than farther away"
         elif name.startswith("state_"):
             delta, change = 1.0, f"in {name[6:]} rather than {spec['reference_state']}"
         elif name.startswith("pets_"):
@@ -404,8 +406,9 @@ def evaluate_variant(frame, train_index, test_index, exclude_flagged, skew):
     if exclude_flagged:
         train = train.loc[~train["flagged"]]
         test = test.loc[~test["flagged"]]
-    common_test = frame.loc[test_index]
-    common_test = common_test.loc[~common_test["flagged"]]
+    all_test = frame.loc[test_index]
+    common_test = all_test.loc[~all_test["flagged"]]
+    flagged_test = all_test.loc[all_test["flagged"]]
     spec = build_spec(train, skew)
     groups = feature_groups(spec)
     baseline_value = float(train["price"].mean())
@@ -439,12 +442,23 @@ def evaluate_variant(frame, train_index, test_index, exclude_flagged, skew):
         actual = test["price"].to_numpy(dtype=float)
         coverage = float(np.mean((actual >= low) & (actual <= high)))
         residual_dollars = actual - predicted
+        coverage_by_flag = {}
+        for status, rows in (("unflagged", common_test), ("flagged", flagged_test)):
+            status_target = predict_target(model, rows, spec)
+            status_low, status_high = interval_bounds(status_target, quantiles, spec)
+            status_actual = rows["price"].to_numpy(dtype=float)
+            coverage_by_flag[status] = {
+                "rows": int(len(rows)),
+                "coverage": float(np.mean((status_actual >= status_low) & (status_actual <= status_high))) if len(rows) else None,
+                **{key: value for key, value in regression_metrics(status_actual, to_dollars(status_target, spec)).items() if key != "rows"},
+            }
         result["models"][kind] = {
             "model": model,
             "cross_validation": cv_summary,
             "evaluation": evaluation,
             "interval_quantiles": quantiles,
             "interval_coverage_held_out": coverage,
+            "interval_coverage_by_flag": coverage_by_flag,
             "interval_median_width": float(np.median(high - low)),
             "interval_median_relative_width": float(np.median((high - low) / predicted)),
             "error_by_price": error_by_price(actual, predicted, low, high),
@@ -541,8 +555,32 @@ def load_bundle(path):
     return joblib.load(path)
 
 
+def validate_listing_numbers(frame):
+    rules = {
+        "square_feet": lambda values: values > 0,
+        "bedrooms": lambda values: values >= 0,
+        "bathrooms": lambda values: values >= 0,
+    }
+    for column, rule in rules.items():
+        if column not in frame.columns:
+            raise ValueError(f"{column} is required to estimate fair rent")
+        values = pd.to_numeric(frame[column], errors="coerce")
+        invalid = values.isna() | ~np.isfinite(values.fillna(0)) | ~rule(values.fillna(-1))
+        if invalid.any():
+            raise ValueError(f"{column} must be a finite number{' above zero' if column == 'square_feet' else ' of zero or more'}; got {frame.loc[invalid, column].tolist()}")
+
+
 def estimate_fair_rent(bundle, listings):
-    frame = listings if isinstance(listings, pd.DataFrame) else pd.DataFrame(listings)
+    if isinstance(listings, pd.DataFrame):
+        frame = listings.copy()
+    elif isinstance(listings, dict):
+        frame = pd.DataFrame([listings])
+    else:
+        frame = pd.DataFrame(list(listings))
+    validate_listing_numbers(frame)
+    for column in ("state", "cityname", "latitude", "longitude", "amenities", "pets_allowed"):
+        if column not in frame.columns:
+            frame[column] = None
     frame = prepare_frame(frame)
     spec = bundle["spec"]
     predicted_target = predict_target(bundle["model"], frame, spec)
@@ -737,6 +775,36 @@ def build_report(frame, skew, variants, transfer, chosen_variant_key, chosen_kin
         f"Estimates written: {len(estimates):,}",
         "Value labels: " + ", ".join(f"{label} {count:,}" for label, count in estimates["value_label"].value_counts().items()),
     ])
+    covered = frame["price"].to_numpy(dtype=float)
+    covered = (covered >= estimates["fair_rent_low"].to_numpy()) & (covered <= estimates["fair_rent_high"].to_numpy())
+    flagged = frame["flagged"].to_numpy(dtype=bool)
+    lines.extend([
+        "",
+        "Interval coverage by flag status",
+        "--------------------------------",
+        "Deployed out-of-fold estimates, all Midwest listings:",
+        f"  unflagged rows: {covered[~flagged].mean():.1%} of {int((~flagged).sum()):,}",
+        f"  flagged rows:   {covered[flagged].mean():.1%} of {int(flagged.sum()):,}",
+        "Held-out set, models trained excluding flagged rows:",
+    ])
+    for kind in MODEL_KINDS:
+        by_flag = chosen["models"][kind]["interval_coverage_by_flag"]
+        lines.append(
+            f"  {MODEL_NAMES[kind]}: unflagged {by_flag['unflagged']['coverage']:.1%} of {by_flag['unflagged']['rows']:,} "
+            f"(MAE {money(by_flag['unflagged']['mae'])}), flagged {by_flag['flagged']['coverage']:.1%} of {by_flag['flagged']['rows']:,} "
+            f"(MAE {money(by_flag['flagged']['mae'])})"
+        )
+    lines.extend([
+        "",
+        "Comparison caveats",
+        "------------------",
+        "The shared comparison of keeping versus excluding flagged rows uses only unflagged held-out rows, which favours",
+        "the variant trained without flagged rows.",
+        "\"Held-out set\" means different rows for each variant: the excluding variant drops flagged rows from its held-out",
+        "set, the including variant keeps them.",
+        "Prediction intervals are tuned on residuals from unflagged rows but applied to every listing, flagged or not;",
+        "coverage on flagged rows is reported above for that reason.",
+    ])
     return "\n".join(lines) + "\n"
 
 
@@ -797,10 +865,14 @@ def json_ready(value):
     if isinstance(value, (list, tuple)):
         return [json_ready(item) for item in value]
     if isinstance(value, (np.floating, np.integer)):
-        return value.item()
+        value = value.item()
     if isinstance(value, float) and math.isnan(value):
         return None
     return value
+
+
+def write_json(path, data):
+    Path(path).write_text(json.dumps(json_ready(data), indent=2, allow_nan=False), encoding="utf-8")
 
 
 def train_all(path=SLIM_FILE, write=True):
@@ -836,7 +908,7 @@ def train_all(path=SLIM_FILE, write=True):
         REPORT_DIR.mkdir(parents=True, exist_ok=True)
         joblib.dump(model_bundle("linear", chosen), LINEAR_MODEL_FILE, compress=3)
         joblib.dump(model_bundle("forest", chosen), FOREST_MODEL_FILE, compress=3)
-        METADATA_FILE.write_text(json.dumps(json_ready(metadata), indent=2), encoding="utf-8")
+        write_json(METADATA_FILE, metadata)
         estimates.to_csv(ESTIMATES_FILE, index=False)
         REPORT_FILE.write_text(report, encoding="utf-8")
         save_figures(chosen)

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.geography import flag_coordinate_mismatches, haversine_miles
+from src.geography import flag_coordinate_mismatches
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,15 +37,20 @@ SLIM_COLUMNS = [
     *FLAG_COLUMNS,
 ]
 US_CENTER = (39.8333, -98.5855)
-PRICE_BOUNDS = {
-    0: (250, 12_000),
-    1: (300, 15_000),
-    2: (400, 20_000),
-    3: (500, 25_000),
-    4: (600, 30_000),
-}
 PRICE_FLOOR = 200
 PRICE_CEILING = 20_000
+PRICE_BOUNDS = {
+    0: (250, 6_000),
+    1: (300, 7_500),
+    2: (400, 10_000),
+    3: (500, 14_000),
+    4: (600, 18_000),
+}
+SKIP_CONTEXT_PATTERN = re.compile(
+    r"\b(?:pets?|cats?|dogs?|deposits?|fees?|trash|storage|parking|utility|utilities|commissions?|"
+    r"application|income|one.time|security|service)\b"
+)
+DUPLICATE_IGNORED_COLUMNS = ["id", "time"]
 WEEKS_PER_MONTH = 52 / 12
 UNIT_COLUMNS = ["price", "bedrooms", "bathrooms", "square_feet", "latitude", "longitude"]
 SIZE_BOUNDS = {
@@ -97,7 +102,7 @@ def body_price_contradicts(price, body):
             context = body_text[max(0, match.start() - 45):match.end() + 45].casefold()
             if pattern == patterns[1] and not re.search(r"\brent\b", context):
                 continue
-            if re.search(r"pet|cats?|dogs?|deposit|fee|trash|storage|parking|utility|commission|application|income|one.time|security|service", context_before):
+            if SKIP_CONTEXT_PATTERN.search(context_before):
                 continue
             amount = float(normalized_amount)
             if amount > 0 and (amount > price * 10 or amount * 10 < price):
@@ -112,10 +117,19 @@ def monthly_prices(frame):
 
 
 def repost_duplicates(frame):
-    unit_complete = frame[UNIT_COLUMNS].notna().all(axis=1)
-    same_title = frame.duplicated(UNIT_COLUMNS + ["title"], keep="first")
-    same_body = frame.duplicated(UNIT_COLUMNS + ["body"], keep="first")
+    prices, _ = monthly_prices(frame)
+    units = frame[UNIT_COLUMNS].apply(pd.to_numeric, errors="coerce").assign(price=prices)
+    units["title"] = frame["title"]
+    units["body"] = frame["body"]
+    unit_complete = units[UNIT_COLUMNS].notna().all(axis=1)
+    same_title = units.duplicated(UNIT_COLUMNS + ["title"], keep="first")
+    same_body = units.duplicated(UNIT_COLUMNS + ["body"], keep="first")
     return unit_complete & (same_title | same_body)
+
+
+def exact_duplicates(frame):
+    compared = [column for column in frame.columns if column not in DUPLICATE_IGNORED_COLUMNS]
+    return frame.duplicated(compared, keep="first")
 
 
 def mark_rejections(frame):
@@ -125,14 +139,14 @@ def mark_rejections(frame):
         active = rejected_reason.isna()
         rejected_reason.loc[active & mask.fillna(False)] = reason
 
-    mark(frame.duplicated(keep="first"), "exact_duplicate")
+    mark(exact_duplicates(frame), "exact_duplicate")
     mark(repost_duplicates(frame), "repost_duplicate")
     price_type = frame["price_type"].astype("string").str.strip().str.casefold()
     mark(price_type.notna() & ~price_type.isin(["monthly", "weekly"]), "ambiguous_price_period")
     prices, _ = monthly_prices(frame)
     mark(prices.isna(), "missing_price")
     contradicted = pd.Series(
-        [body_price_contradicts(price, body) for price, body in zip(pd.to_numeric(frame["price"], errors="coerce"), frame["body"])],
+        [body_price_contradicts(price, body) for price, body in zip(prices, frame["body"])],
         index=frame.index,
     )
     mark(contradicted, "body_price_contradiction")
@@ -184,7 +198,9 @@ def clean_data(frame):
     placeholder = pd.Series(placeholder, index=kept.index).fillna(False)
     kept["flag_placeholder_coords"] = placeholder.astype(bool)
     kept.loc[placeholder, ["latitude", "longitude"]] = np.nan
-    kept["flag_coord_mismatch"] = flag_coordinate_mismatches(kept)
+    mismatch = flag_coordinate_mismatches(kept)
+    kept["flag_coord_mismatch"] = mismatch.astype(bool)
+    kept.loc[mismatch, ["latitude", "longitude"]] = np.nan
 
     title = kept["title"].fillna("").astype("string")
     kept["flag_bedroom_conflict"] = (

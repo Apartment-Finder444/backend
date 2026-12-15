@@ -4,20 +4,13 @@ import numpy as np
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 
-from src.geography import CAMPUS_LATITUDE, CAMPUS_LONGITUDE, EARTH_RADIUS_MILES, campus_distances
+from src.geography import CHICAGO_CENTER, CHICAGO_RADIUS_MILES, EARTH_RADIUS_MILES, campus_distances, chicago_metro_mask
 
 
 ROOT = Path(__file__).resolve().parents[1]
 CLEAN_FILE = ROOT / "data" / "clean" / "apartments_clean.csv"
 REPORT_FILE = ROOT / "reports" / "exploration.txt"
 CAMPUS = (41.7959, -88.0855)
-CHICAGO_METRO_CITIES = {
-    "aurora", "berwyn", "blue island", "bolingbrook", "burbank", "calumet city", "chicago",
-    "cicero", "des plaines", "downers grove", "elgin", "elmhurst", "evanston", "glenview",
-    "hanover park", "highland park", "hoffman estates", "joliet", "lisle", "mchenry", "naperville",
-    "oak lawn", "oak park", "orland park", "palatine", "plainfield", "romeoville", " schaumburg",
-    "skokie", "tinley park", "waukegan", "wheaton", "woodridge",
-}
 ILLINOIS_STATES = {"IL"}
 MIDWEST_STATES = {"IL", "IN", "IA", "MI", "MN", "MO", "OH", "WI", "ND", "SD", "NE", "KS"}
 FLAG_COLUMNS = [
@@ -29,7 +22,7 @@ FLAG_COLUMNS = [
 ]
 USABLE_COLUMNS = ["price", "bedrooms", "bathrooms", "square_feet", "latitude", "longitude"]
 SCOPE_CITIES = {
-    "Chicago metro": CHICAGO_METRO_CITIES,
+    "Chicago metro": "radius",
     "All of Illinois": ILLINOIS_STATES,
     "Midwest": MIDWEST_STATES,
     "National": None,
@@ -40,20 +33,19 @@ def main():
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     frame = pd.read_csv(CLEAN_FILE, low_memory=False)
     frame["state"] = frame["state"].fillna("").astype(str).str.upper()
-    frame["city_normalized"] = frame["cityname"].fillna("").astype(str).str.casefold().str.strip()
+    chicago = chicago_metro_mask(frame)
     complete = frame[USABLE_COLUMNS].notna().all(axis=1) & frame["price"].gt(0)
     flagged = frame[FLAG_COLUMNS].fillna(False).astype(bool).any(axis=1)
     lines = [
         f"Campus: {CAMPUS[0]:.4f}, {CAMPUS[1]:.4f}",
+        f"Chicago metro: within {CHICAGO_RADIUS_MILES:.0f} miles of downtown Chicago ({CHICAGO_CENTER[0]:.4f}, {CHICAGO_CENTER[1]:.4f})",
         f"Usable rows require positive price and complete {', '.join(USABLE_COLUMNS)}.",
         "",
         "Scope counts:",
     ]
     for scope, members in SCOPE_CITIES.items():
-        if scope == "Chicago metro":
-            in_scope = frame["state"].eq("IL") & frame["city_normalized"].isin(
-                {city.strip() for city in members}
-            )
+        if members == "radius":
+            in_scope = chicago
         elif members is None:
             in_scope = pd.Series(True, index=frame.index)
         else:
@@ -63,7 +55,7 @@ def main():
             f"excluding flagged {int((in_scope & complete & ~flagged).sum()):,}"
         )
 
-    missing_percent = frame.drop(columns=["city_normalized"]).isna().mean().mul(100).sort_values(ascending=False)
+    missing_percent = frame.isna().mean().mul(100).sort_values(ascending=False)
     lines.extend(["", "Missing data by column:"])
     lines.extend(f"{column}: {percentage:.2f}%" for column, percentage in missing_percent.items())
     for column in ("pets_allowed", "amenities"):
@@ -95,9 +87,7 @@ def main():
     else:
         lines.append("Nearest distinct coordinate spacing: unavailable")
 
-    chicago_count = int(
-        (frame["state"].eq("IL") & frame["city_normalized"].isin({city.strip() for city in CHICAGO_METRO_CITIES}) & complete & ~flagged).sum()
-    )
+    chicago_count = int((chicago & complete & ~flagged).sum())
     midwest_count = int((frame["state"].isin(MIDWEST_STATES) & complete & ~flagged).sum())
     if not 400 <= chicago_count <= 1_200:
         lines.append(f"WARNING: Chicago metro count {chicago_count:,} differs from the expected roughly 700.")

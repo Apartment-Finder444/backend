@@ -13,20 +13,23 @@ The steps run in `scripts/clean_data.py`, and `scripts/verify_clean.py` checks t
 3. **Keep "no pets" distinct from missing.** In `pets_allowed`, `None` means no pets allowed, so it is renamed `none_allowed` and never read as missing.
 4. **Convert dates.** `time` (a Unix timestamp) becomes a date.
 5. **Clean addresses.** Stray leading quotes and leftover HTML are stripped from `address`.
-6. **Blank placeholder coordinates.** Coordinates sitting at the geographic centre of the US are placeholders. They are blanked and flagged.
+6. **Blank unusable coordinates.**
+   - Coordinates sitting at the geographic centre of the US are placeholders. They are blanked and flagged.
+   - Coordinates far outside the stated state, or more than 60 miles from the other listings in the same city, are blanked and flagged too.
+   - Either way, no wrong distance reaches the app.
 7. **Convert weekly rents.** Weekly rents become monthly at 52/12 weeks per month, and the row is marked `price_converted_from_weekly`.
 8. **Remove rows**, for the reasons below only. Every removed row goes to `data/clean/rejected_rows.csv` with a `reject_reason`.
 
 | Reason | Rows | Rule |
 |---|---|---|
-| `body_price_contradiction` | 1,597 | The rent quoted in the listing text differs from the listed price by more than a factor of ten |
-| `repost_duplicate` | 1,340 | The same unit posted more than once: identical price, bedrooms, bathrooms, square feet and coordinates, plus an identical title or identical text |
-| `exact_duplicate` | 84 | Every column identical |
+| `body_price_contradiction` | 1,605 | The rent quoted in the listing text differs from the monthly price by more than a factor of ten. Amounts next to whole words such as pet, deposit or fee are ignored. |
+| `repost_duplicate` | 1,340 | The same unit posted more than once: numerically identical monthly price, bedrooms, bathrooms, square feet and coordinates, plus an identical title or identical text |
+| `exact_duplicate` | 84 | Every column identical apart from `id` and `time` |
 | `implausible_price` | 19 | Monthly rent below $200 or above $20,000 after conversion, following the proposal's data-entry-error rule |
 | `missing_price` | 1 | No price |
 | `ambiguous_price_period` | 1 | Price period given as "Monthly\|Weekly", so it cannot be converted reliably |
 
-**Result:** 100,000 raw rows = 96,958 kept + 3,042 rejected.
+**Result:** 100,000 raw rows = 96,950 kept + 3,050 rejected.
 
 **Square footage.** The proposal planned to check whether missing square footage is missing at random before choosing between imputation and deletion. Square footage turned out to have no missing values, so neither was needed.
 
@@ -37,8 +40,8 @@ The steps run in `scripts/clean_data.py`, and `scripts/verify_clean.py` checks t
 | `flag_bedroom_conflict` | 2,648 | The title says studio but the bedroom count is one or more |
 | `flag_placeholder_coords` | 219 | The coordinates were a placeholder and have been blanked |
 | `flag_suspect_size` | 55 | Square footage is implausible for the bedroom count |
-| `flag_suspect_price` | 47 | Rent is unusually low or high for the bedroom count |
-| `flag_coord_mismatch` | 7 | The coordinates fall far outside the stated city or state |
+| `flag_suspect_price` | 76 | Rent is outside the per-bedroom range: studio $250 to $6,000, 1 bed $300 to $7,500, 2 beds $400 to $10,000, 3 beds $500 to $14,000, 4 or more $600 to $18,000. Every upper bound sits below the $20,000 rejection ceiling, so each can fire. |
+| `flag_coord_mismatch` | 7 | The coordinates fell far outside the stated city or state and have been blanked |
 
 ## Files
 
@@ -90,6 +93,6 @@ These are created in `src/model.py`, and `src/load_db.py` adds them to the datab
 | `amenity_count` | Number of listed amenities; blank when there is no amenity list |
 | `amenity_*` | One indicator per amenity listed in at least 5% of listings |
 | `pets_cats`, `pets_dogs`, `pets_none_allowed`, `pets_unknown` | Pet policy indicators |
-| `is_chicago_metro` | Illinois listing in one of the Chicago metro cities named in `src/geography.py` |
+| `is_chicago_metro` | Within 50 miles of downtown Chicago (41.8781, −87.6298). This covers the Cook, DuPage, Kane, Lake, McHenry, Will and Kendall county area. |
 | `fair_rent`, `fair_rent_low`, `fair_rent_high` | Random forest estimate and its 80% range |
 | `value_label` | `below`, `within` or `above` the range, or `unknown` if there is no estimate |

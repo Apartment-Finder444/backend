@@ -1,5 +1,3 @@
-import math
-
 import numpy as np
 import pandas as pd
 
@@ -7,15 +5,11 @@ import pandas as pd
 EARTH_RADIUS_MILES = 3958.7613
 CAMPUS_LATITUDE = 41.7959
 CAMPUS_LONGITUDE = -88.0855
-US_BOUNDS = (24.3, 49.4, -125.0, -66.5)
 MIDWEST_STATES = {"IL", "IN", "IA", "MI", "MN", "MO", "OH", "WI", "ND", "SD", "NE", "KS"}
-CHICAGO_METRO_CITIES = {
-    "aurora", "berwyn", "blue island", "bolingbrook", "burbank", "calumet city", "chicago",
-    "cicero", "des plaines", "downers grove", "elgin", "elmhurst", "evanston", "glenview",
-    "hanover park", "highland park", "hoffman estates", "joliet", "lisle", "mchenry", "naperville",
-    "oak lawn", "oak park", "orland park", "palatine", "plainfield", "romeoville", "schaumburg",
-    "skokie", "tinley park", "waukegan", "wheaton", "woodridge",
-}
+CHICAGO_CENTER = (41.8781, -87.6298)
+CHICAGO_RADIUS_MILES = 50.0
+CITY_OUTLIER_MILES = 60.0
+CITY_GROUP_MINIMUM = 3
 STATE_BOUNDS = {
     "AL": (30.1, 35.1, -88.5, -84.8), "AZ": (31.3, 37.1, -114.9, -109.0),
     "AR": (33.0, 36.5, -94.7, -89.6), "CA": (32.5, 42.1, -124.5, -114.1),
@@ -46,57 +40,62 @@ STATE_BOUNDS = {
 
 
 def haversine_miles(latitude_a, longitude_a, latitude_b, longitude_b):
-    lat_a, lon_a, lat_b, lon_b = map(
-        math.radians, (float(latitude_a), float(longitude_a), float(latitude_b), float(longitude_b))
+    lat_a, lon_a, lat_b, lon_b = (
+        np.radians(np.asarray(value, dtype=float)) for value in (latitude_a, longitude_a, latitude_b, longitude_b)
     )
-    delta_lat = lat_b - lat_a
-    delta_lon = lon_b - lon_a
-    value = math.sin(delta_lat / 2) ** 2 + math.cos(lat_a) * math.cos(lat_b) * math.sin(delta_lon / 2) ** 2
-    return 2 * EARTH_RADIUS_MILES * math.asin(math.sqrt(min(1.0, value)))
+    value = np.sin((lat_b - lat_a) / 2) ** 2 + np.cos(lat_a) * np.cos(lat_b) * np.sin((lon_b - lon_a) / 2) ** 2
+    distance = 2 * EARTH_RADIUS_MILES * np.arcsin(np.sqrt(np.clip(value, 0.0, 1.0)))
+    return float(distance) if np.ndim(distance) == 0 else distance
+
+
+def coordinates(frame):
+    return (
+        pd.to_numeric(frame["latitude"], errors="coerce"),
+        pd.to_numeric(frame["longitude"], errors="coerce"),
+    )
+
+
+def normalized_states(frame):
+    return frame["state"].fillna("").astype(str).str.strip().str.upper()
+
+
+def normalized_cities(frame):
+    return frame["cityname"].fillna("").astype(str).str.strip().str.casefold()
+
+
+def distances_from(frame, latitude, longitude):
+    latitudes, longitudes = coordinates(frame)
+    return pd.Series(haversine_miles(latitude, longitude, latitudes.to_numpy(), longitudes.to_numpy()), index=frame.index)
 
 
 def flag_coordinate_mismatches(frame):
-    latitude = pd.to_numeric(frame["latitude"], errors="coerce")
-    longitude = pd.to_numeric(frame["longitude"], errors="coerce")
-    state = frame["state"].fillna("").astype(str).str.strip().str.upper()
-    mismatch = pd.Series(False, index=frame.index)
+    latitude, longitude = coordinates(frame)
+    state = normalized_states(frame)
     valid = latitude.notna() & longitude.notna()
-    for abbreviation, (minimum_lat, maximum_lat, minimum_lon, maximum_lon) in STATE_BOUNDS.items():
-        state_rows = state.eq(abbreviation) & valid
-        mismatch.loc[state_rows] = (
-            latitude.loc[state_rows].lt(minimum_lat - 0.5)
-            | latitude.loc[state_rows].gt(maximum_lat + 0.5)
-            | longitude.loc[state_rows].lt(minimum_lon - 0.5)
-            | longitude.loc[state_rows].gt(maximum_lon + 0.5)
-        )
-    city_keys = pd.DataFrame({"city": frame["cityname"].fillna("").astype(str).str.casefold(), "state": state})
-    valid_rows = frame.loc[valid]
-    for key, indexes in city_keys.loc[valid].groupby(["city", "state"]).groups.items():
-        if not key[0] or len(indexes) < 3:
-            continue
-        center_latitude = latitude.loc[indexes].median()
-        center_longitude = longitude.loc[indexes].median()
-        distances = [
-            haversine_miles(center_latitude, center_longitude, latitude.loc[index], longitude.loc[index])
-            for index in indexes
-        ]
-        outliers = pd.Series(distances, index=indexes).gt(60)
-        mismatch.loc[outliers.index[outliers]] = True
-    return mismatch.astype(bool)
+    bounds = pd.DataFrame.from_dict(STATE_BOUNDS, orient="index", columns=["min_lat", "max_lat", "min_lon", "max_lon"])
+    row_bounds = bounds.reindex(state.to_numpy()).set_axis(frame.index)
+    outside_state = (
+        latitude.lt(row_bounds["min_lat"] - 0.5)
+        | latitude.gt(row_bounds["max_lat"] + 0.5)
+        | longitude.lt(row_bounds["min_lon"] - 0.5)
+        | longitude.gt(row_bounds["max_lon"] + 0.5)
+    ) & valid & row_bounds["min_lat"].notna()
+    keys = pd.DataFrame({"city": normalized_cities(frame), "state": state, "latitude": latitude, "longitude": longitude}).loc[valid]
+    groups = keys.groupby(["city", "state"])
+    size = groups["latitude"].transform("size")
+    center_latitude = groups["latitude"].transform("median")
+    center_longitude = groups["longitude"].transform("median")
+    city_distance = pd.Series(
+        haversine_miles(center_latitude.to_numpy(), center_longitude.to_numpy(), keys["latitude"].to_numpy(), keys["longitude"].to_numpy()),
+        index=keys.index,
+    )
+    far_from_city = (keys["city"].ne("") & size.ge(CITY_GROUP_MINIMUM) & city_distance.gt(CITY_OUTLIER_MILES)).reindex(frame.index, fill_value=False)
+    return (outside_state | far_from_city).astype(bool)
 
 
 def campus_distances(frame):
-    latitudes = pd.to_numeric(frame["latitude"], errors="coerce")
-    longitudes = pd.to_numeric(frame["longitude"], errors="coerce")
-    result = pd.Series(np.nan, index=frame.index, dtype="float64")
-    valid = latitudes.notna() & longitudes.notna()
-    result.loc[valid] = [
-        haversine_miles(CAMPUS_LATITUDE, CAMPUS_LONGITUDE, latitude, longitude)
-        for latitude, longitude in zip(latitudes.loc[valid], longitudes.loc[valid])
-    ]
-    return result
+    return distances_from(frame, CAMPUS_LATITUDE, CAMPUS_LONGITUDE)
+
 
 def chicago_metro_mask(frame):
-    state = frame["state"].fillna("").astype(str).str.strip().str.upper()
-    city = frame["cityname"].fillna("").astype(str).str.strip().str.casefold()
-    return state.eq("IL") & city.isin(CHICAGO_METRO_CITIES)
+    return distances_from(frame, *CHICAGO_CENTER).le(CHICAGO_RADIUS_MILES)

@@ -351,7 +351,10 @@ def create_app(database_path=DEFAULT_DATABASE, metadata_path=DEFAULT_METADATA, m
         frame = estimate_request_frame(request.args)
         if frame.loc[0, "state"] not in bundle["spec"]["states"]:
             raise BadRequest(f"state must be one of {', '.join(bundle['spec']['states'])}")
-        result = estimate_fair_rent(bundle, frame).iloc[0]
+        try:
+            result = estimate_fair_rent(bundle, frame).iloc[0]
+        except ValueError as error:
+            raise BadRequest(str(error)) from error
         price = parse_number(request.args, "price")
         return jsonify({
             "fair_rent": rounded(result["fair_rent"]),

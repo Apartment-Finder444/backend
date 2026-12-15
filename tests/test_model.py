@@ -101,3 +101,53 @@ def test_saved_model_gives_plausible_range_near_campus():
     }])
     estimate = model.estimate_fair_rent(bundle, listing).iloc[0]
     assert 500 < estimate["fair_rent_low"] < estimate["fair_rent"] < estimate["fair_rent_high"] < 4000
+
+
+def test_estimate_without_price_returns_unknown_label(fitted):
+    listings = synthetic_listings(3, 5).drop(columns=["price"])
+    estimates = model.estimate_fair_rent(fitted, listings)
+    assert (estimates["value_label"] == "unknown").all()
+    assert estimates["fair_rent"].notna().all()
+
+
+def test_estimate_accepts_a_single_listing_dictionary(fitted):
+    listing = {
+        "bedrooms": 1, "bathrooms": 1, "square_feet": 700, "state": "IL", "cityname": "Chicago",
+        "latitude": 41.88, "longitude": -87.63, "amenities": "Pool", "pets_allowed": "Cats,Dogs",
+    }
+    estimates = model.estimate_fair_rent(fitted, listing)
+    assert len(estimates) == 1
+    assert estimates.iloc[0]["fair_rent_low"] < estimates.iloc[0]["fair_rent_high"]
+
+
+@pytest.mark.parametrize("field, value", [
+    ("square_feet", 0), ("square_feet", None), ("square_feet", -50),
+    ("bedrooms", None), ("bedrooms", -1), ("bathrooms", None), ("bathrooms", float("inf")),
+])
+def test_estimate_rejects_invalid_numbers_with_clear_error(fitted, field, value):
+    listing = {"bedrooms": 1, "bathrooms": 1, "square_feet": 700, "state": "IL", "price": 1000}
+    listing[field] = value
+    with pytest.raises(ValueError, match=field):
+        model.estimate_fair_rent(fitted, listing)
+
+
+def test_estimate_allows_studios(fitted):
+    estimates = model.estimate_fair_rent(fitted, {"bedrooms": 0, "bathrooms": 1, "square_feet": 450, "state": "IL"})
+    assert estimates.iloc[0]["fair_rent"] > 0
+
+
+def test_json_ready_converts_numpy_nan_and_writer_refuses_infinity(tmp_path):
+    import json
+    assert model.json_ready(np.float64("nan")) is None
+    assert model.json_ready({"a": np.float32("nan"), "b": [np.float64(1.5)]}) == {"a": None, "b": [1.5]}
+    path = tmp_path / "out.json"
+    model.write_json(path, {"value": np.float64("nan")})
+    assert json.loads(path.read_text()) == {"value": None}
+    with pytest.raises(ValueError):
+        model.write_json(path, {"value": float("inf")})
+
+
+def test_requirements_pin_version_sensitive_packages():
+    lines = (model.ROOT / "requirements.txt").read_text().splitlines()
+    for package in ("pandas", "numpy", "scikit-learn", "matplotlib"):
+        assert any(line.startswith(f"{package}==") for line in lines), package

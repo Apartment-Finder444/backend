@@ -1,10 +1,10 @@
-pandas
-numpy
-scikit-learn
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
 flask
 pytest
 joblib
-matplotlib
+matplotlib==3.11.2
 nbformat
 nbclient
 ipykernel

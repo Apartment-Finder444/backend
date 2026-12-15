@@ -188,3 +188,9 @@ def test_estimate_endpoint_without_model(tmp_path):
 def test_listing_has_price_per_sqft(client):
     payload = client.get("/api/listing/1").get_json()
     assert payload["price_per_sqft"] == pytest.approx(1500 / 700, abs=0.01)
+
+
+def test_estimate_endpoint_turns_model_validation_into_400(client):
+    response = client.get("/api/estimate?bedrooms=-2&bathrooms=1&square_feet=700")
+    assert response.status_code == 400
+    assert "bedrooms" in response.get_json()["error"]
