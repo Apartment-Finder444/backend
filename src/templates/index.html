@@ -9,7 +9,16 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1>{{ app_name }}</h1>
+      <div class="quest-brand">
+        <span class="quest-logo" aria-hidden="true">⌂</span>
+        <span>{{ app_name }}</span>
+      </div>
+      <div class="quest-hero">
+        <p class="quest-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Your space. Your rules. Your quest.</h1>
+        <p>Build your profile, discover your matches and explore smarter.</p>
+        <a class="primary quest-start" href="#search-form">Start your quest →</a>
+      </div>
       <p class="tagline">Midwest rental listings scored against what you need, with honest ranges instead of false precision.</p>
     </div>
   </header>
@@ -22,171 +31,260 @@
   </div>
 
   <main class="wrap layout">
-    <aside class="sidebar">
-      <form id="search-form" class="panel" novalidate>
-        <h2>What you are looking for</h2>
 
-        <fieldset>
-          <legend>Rent</legend>
-          <label>Monthly budget
-            <input type="number" name="budget" min="0" step="25" placeholder="e.g. 1400" inputmode="numeric">
-          </label>
-          <label>Hard maximum rent
-            <input type="number" name="max_rent" min="0" step="25" placeholder="No cap" inputmode="numeric">
-            <span class="hint">Listings above this are removed. Listings between your budget and this cap stay in but score lower.</span>
-          </label>
-          <label>Budget per person
-            <input type="number" name="per_person_budget" min="0" step="25" placeholder="Optional" inputmode="numeric">
-            <span class="hint">Compared with rent divided by bedrooms, for shared places.</span>
-          </label>
-        </fieldset>
+    <form id="search-form" class="panel" novalidate>
+      <h2>Build your match</h2>
+      <p class="hint">Complete your quest at your own pace. Every preference is optional.</p>
 
-        <fieldset>
-          <legend>Space</legend>
-          <div class="row">
-            <label>Bedrooms wanted
-              <select name="bedrooms">
-                <option value="">Any</option>
-                <option value="0">Studio</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4+</option>
-              </select>
-            </label>
-            <label>Bathrooms wanted
-              <select name="bathrooms">
-                <option value="">Any</option>
-                <option value="1">1</option>
-                <option value="1.5">1.5</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-              </select>
-            </label>
-          </div>
-          <div class="row">
-            <label>Min bedrooms
-              <input type="number" name="min_bedrooms" min="0" max="10" step="1" placeholder="Any">
-            </label>
-            <label>Max bedrooms
-              <input type="number" name="max_bedrooms" min="0" max="10" step="1" placeholder="Any">
-            </label>
-          </div>
-          <div class="row">
-            <label>Min bathrooms
-              <input type="number" name="min_bathrooms" min="0" max="10" step="0.5" placeholder="Any">
-            </label>
-            <label>Min square feet
-              <input type="number" name="min_square_feet" min="0" step="50" placeholder="Any">
-            </label>
-          </div>
-        </fieldset>
+      <nav class="quest-levels" aria-label="Quest levels">
+        <a href="#quest-budget">1 · Budget</a>
+        <a href="#quest-space">2 · Space</a>
+        <a href="#quest-lifestyle">3 · Lifestyle</a>
+        <a href="#quest-priorities">4 · Priorities</a>
+      </nav>
 
-        <fieldset>
-          <legend>Location</legend>
-          <div class="row">
-            <label>State
-              <select name="state" id="state-select">
-                <option value="">All Midwest</option>
-              </select>
-            </label>
-            <label>City
-              <input type="text" name="city" placeholder="Any" autocomplete="off">
-            </label>
-          </div>
-          <label>Distance from campus (Lisle, IL)
-            <select name="max_distance">
-              <option value="">Any distance</option>
-              <option value="3">Within about 3 miles</option>
-              <option value="7">Within about 7 miles</option>
-              <option value="15">Within about 15 miles</option>
-              <option value="30">Within about 30 miles</option>
-              <option value="60">Within about 60 miles</option>
-            </select>
-            <span class="hint">Listing locations mark areas about 2 miles across, not buildings, so distance is a coarse filter.</span>
-          </label>
-        </fieldset>
+      <div class="quest-progress" hidden>
+        <label for="quest-progress">Profile progress</label>
+        <progress id="quest-progress" max="4" value="0"></progress>
+        <p id="quest-progress-text" aria-live="polite">0 of 4 levels explored</p>
+      </div>
 
-        <fieldset>
-          <legend>Pets</legend>
-          <label>Pets you have
-            <select name="pets">
-              <option value="">No pets</option>
-              <option value="cats">Cats</option>
-              <option value="dogs">Dogs</option>
-              <option value="cats,dogs">Cats and dogs</option>
+      <fieldset id="quest-budget" class="quest-level">
+        <legend>Level 1 · Budget Builder</legend>
+
+        <label>Monthly budget
+          <input type="number" name="budget" min="0" step="25" placeholder="e.g. 1400" inputmode="numeric">
+        </label>
+
+        <label>Hard maximum rent
+          <input type="number" name="max_rent" min="0" step="25" placeholder="No cap" inputmode="numeric">
+          <span class="hint">Listings above this are removed. Listings between your budget and this cap stay in but score lower.</span>
+        </label>
+
+        <label>Budget per person
+          <input type="number" name="per_person_budget" min="0" step="25" placeholder="Optional" inputmode="numeric">
+          <span class="hint">Compared with rent divided by bedrooms, for shared places.</span>
+        </label>
+      </fieldset>
+
+      <fieldset id="quest-space" class="quest-level">
+        <legend>Level 2 · Dream Space</legend>
+
+        <div class="row">
+          <label>Bedrooms wanted
+            <select name="bedrooms">
+              <option value="">Any</option>
+              <option value="0">Studio</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4+</option>
             </select>
           </label>
-          <label class="check">
-            <input type="checkbox" name="confirmed_only" value="true">
-            Only show listings that state they allow pets
-          </label>
-          <span class="hint">About half of the listings do not mention pets. By default those stay in the results, marked as not listed, below confirmed matches. Listings that say no pets are always removed when you have pets.</span>
-        </fieldset>
 
-        <fieldset>
-          <legend>Amenities you want</legend>
-          <div id="amenity-options" class="amenity-grid"></div>
-        </fieldset>
-
-        <fieldset>
-          <legend>What matters most</legend>
-          <p class="hint">Drag to reorder, or use the arrow buttons. The top item gets the most weight in the match score.</p>
-          <ol id="priority-list" class="priority-list"></ol>
-        </fieldset>
-
-        <fieldset>
-          <legend>Results</legend>
-          <label class="check">
-            <input type="checkbox" name="hide_flagged" value="true">
-            Hide listings with data quality flags
-          </label>
-          <label>Show up to
-            <select name="limit">
-              <option value="25">25 listings</option>
-              <option value="50" selected>50 listings</option>
-              <option value="100">100 listings</option>
-              <option value="200">200 listings</option>
+          <label>Bathrooms wanted
+            <select name="bathrooms">
+              <option value="">Any</option>
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
             </select>
           </label>
-        </fieldset>
-
-        <div class="actions">
-          <button type="submit" class="primary">Find listings</button>
-          <button type="reset" class="secondary" id="reset-button">Clear</button>
         </div>
-      </form>
+
+        <div class="row">
+          <label>Min bedrooms
+            <input type="number" name="min_bedrooms" min="0" max="10" step="1" placeholder="Any">
+          </label>
+
+          <label>Max bedrooms
+            <input type="number" name="max_bedrooms" min="0" max="10" step="1" placeholder="Any">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Min bathrooms
+            <input type="number" name="min_bathrooms" min="0" max="10" step="0.5" placeholder="Any">
+          </label>
+
+          <label>Min square feet
+            <input type="number" name="min_square_feet" min="0" step="50" placeholder="Any">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset id="quest-lifestyle" class="quest-level">
+        <legend>Level 3 · Lifestyle Quest</legend>
+
+        <div class="row">
+          <label>State
+            <select name="state" id="state-select">
+              <option value="">All Midwest</option>
+            </select>
+          </label>
+
+          <label>City
+            <input type="text" name="city" placeholder="Any" autocomplete="off">
+          </label>
+        </div>
+
+        <label>Distance from campus (Lisle, IL)
+          <select name="max_distance">
+            <option value="">Any distance</option>
+            <option value="3">Within about 3 miles</option>
+            <option value="7">Within about 7 miles</option>
+            <option value="15">Within about 15 miles</option>
+            <option value="30">Within about 30 miles</option>
+            <option value="60">Within about 60 miles</option>
+          </select>
+          <span class="hint">Listing locations mark areas about 2 miles across, not buildings, so distance is a coarse filter.</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your pets</legend>
+
+        <label>Pets you have
+          <select name="pets">
+            <option value="">No pets</option>
+            <option value="cats">Cats</option>
+            <option value="dogs">Dogs</option>
+            <option value="cats,dogs">Cats and dogs</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="confirmed_only" value="true">
+          Only show listings that state they allow pets
+        </label>
+
+        <span class="hint">About half of the listings do not mention pets. By default those stay in the results, marked as not listed, below confirmed matches. Listings that say no pets are always removed when you have pets.</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Amenities you want</legend>
+        <div id="amenity-options" class="amenity-grid"></div>
+      </fieldset>
+
+      <fieldset id="quest-priorities" class="quest-level">
+        <legend>Level 4 · Priority Challenge</legend>
+        <p class="hint">Drag to reorder, or use the arrow buttons. The top item gets the most weight in the match score.</p>
+        <ol id="priority-list" class="priority-list"></ol>
+      </fieldset>
+
+      <fieldset>
+        <legend>Results</legend>
+
+        <label class="check">
+          <input type="checkbox" name="hide_flagged" value="true">
+          Hide listings with data quality flags
+        </label>
+
+        <label>Show up to
+          <select name="limit">
+            <option value="25">25 listings</option>
+            <option value="50" selected>50 listings</option>
+            <option value="100">100 listings</option>
+            <option value="200">200 listings</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">Reveal my matches →</button>
+        <button type="reset" class="secondary" id="reset-button">Reset quest</button>
+      </div>
+    </form>
+
+    <section class="results" aria-live="polite">
+
+      <div class="panel quest-dashboard" hidden>
+        <h2>Your quest journal</h2>
+        <p id="quest-achievements" aria-live="polite">Explore your preferences to unlock achievements.</p>
+        <button type="button" id="quest-saved" class="secondary">♡ Saved apartments (0)</button>
+        <div id="quest-saved-list"></div>
+      </div>
+
+      <div class="panel explainer">
+        <h2>How to read a listing</h2>
+
+        <dl class="legend-list">
+          <div>
+            <dt><span class="badge value-below">Below range</span></dt>
+            <dd>Asking rent is under the estimated fair rent range.</dd>
+          </div>
+
+          <div>
+            <dt><span class="badge value-within">Within range</span></dt>
+            <dd>Asking rent is inside the range. Most listings land here.</dd>
+          </div>
+
+          <div>
+            <dt><span class="badge value-above">Above range</span></dt>
+            <dd>Asking rent is over the range, not merely over the middle.</dd>
+          </div>
+
+          <div>
+            <dt><span class="chip unknown">Not listed</span></dt>
+            <dd>The listing does not say. That is unknown, not a no.</dd>
+          </div>
+
+          <div>
+            <dt><span class="chip no">No pets allowed</span></dt>
+            <dd>The listing explicitly says no.</dd>
+          </div>
+        </dl>
+
+        <p class="hint">The fair rent range is an 80% range. Similar listings fell inside it about 8 times in 10 when we tested on listings the model had not seen.</p>
+      </div>
+
+      <h2 class="quest-results-title">Discover your matches</h2>
+      <div id="results-summary" class="results-summary"></div>
+      <div id="results-list" class="results-list"></div>
+
+    </section>
+
+    <div class="quest-tools">
 
       <form id="estimate-form" class="panel" novalidate aria-labelledby="estimate-title">
-        <h2 id="estimate-title">Is this rent fair?</h2>
+        <h2 id="estimate-title">Rent Detective: Is this rent fair?</h2>
         <p class="hint">Describe any unit, including one you found elsewhere, and the saved model gives its fair rent range by 2018&ndash;2019 Midwest standards.</p>
+
         <div class="row">
           <label>Bedrooms
             <input type="number" name="bedrooms" min="0" max="10" step="1" value="1" required>
           </label>
+
           <label>Bathrooms
             <input type="number" name="bathrooms" min="0" max="10" step="0.5" value="1" required>
           </label>
         </div>
+
         <div class="row">
           <label>Square feet
             <input type="number" name="square_feet" min="100" step="10" value="750" required>
           </label>
+
           <label>Asking rent
             <input type="number" name="price" min="0" step="25" placeholder="Optional">
           </label>
         </div>
+
         <div class="row">
           <label>State
             <select name="state" id="estimate-state"></select>
           </label>
+
           <label>City
             <input type="text" name="city" value="Lisle" autocomplete="off">
           </label>
         </div>
+
         <label>Miles from campus
           <input type="number" name="distance" min="0" step="1" placeholder="Optional">
         </label>
+
         <label>Pet policy
           <select name="pets">
             <option value="">Not stated</option>
@@ -196,39 +294,31 @@
             <option value="none">No pets</option>
           </select>
         </label>
+
         <div class="actions">
           <button type="submit" class="primary">Estimate fair rent</button>
         </div>
+
         <div id="estimate-result" class="estimate-result" aria-live="polite"></div>
       </form>
 
       <section class="panel" id="drivers-panel" aria-labelledby="drivers-title">
-        <h2 id="drivers-title">What drives rent</h2>
+        <h2 id="drivers-title">Behind the numbers: What drives rent</h2>
+
         <p class="hint">How much the model's error grows when each feature is scrambled, across about 12,000 Midwest listings from 2018 and 2019. Longer bars mean the feature carries more information about rent.</p>
-        <div id="drivers-chart" class="drivers-chart"><p class="hint">Loading…</p></div>
+
+        <div id="drivers-chart" class="drivers-chart">
+          <p class="hint">Loading…</p>
+        </div>
+
         <details class="drivers-details">
           <summary>Dollar effects from the linear model</summary>
           <ul id="drivers-effects" class="effects-list"></ul>
           <p class="hint">These are associations in old listings, not causes. A negative amenity effect usually means cheaper complexes tend to advertise that amenity.</p>
         </details>
       </section>
-    </aside>
 
-    <section class="results" aria-live="polite">
-      <div class="panel explainer">
-        <h2>How to read a listing</h2>
-        <dl class="legend-list">
-          <div><dt><span class="badge value-below">Below range</span></dt><dd>Asking rent is under the estimated fair rent range.</dd></div>
-          <div><dt><span class="badge value-within">Within range</span></dt><dd>Asking rent is inside the range. Most listings land here.</dd></div>
-          <div><dt><span class="badge value-above">Above range</span></dt><dd>Asking rent is over the range, not merely over the middle.</dd></div>
-          <div><dt><span class="chip unknown">Not listed</span></dt><dd>The listing does not say. That is unknown, not a no.</dd></div>
-          <div><dt><span class="chip no">No pets allowed</span></dt><dd>The listing explicitly says no.</dd></div>
-        </dl>
-        <p class="hint">The fair rent range is an 80% range. Similar listings fell inside it about 8 times in 10 when we tested on listings the model had not seen.</p>
-      </div>
-      <div id="results-summary" class="results-summary"></div>
-      <div id="results-list" class="results-list"></div>
-    </section>
+    </div>
   </main>
 
   <footer class="wrap site-footer">
@@ -238,3 +328,4 @@
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
+
