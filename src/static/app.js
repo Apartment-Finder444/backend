@@ -340,6 +340,7 @@
         ]),
       ]),
       el("div", { className: "card-grid" }, [fairRentSection(listing), scoreSection(listing)]),
+      favoriteButton(listing),
       el("div", { className: "chips" }, [petChip(listing), ...amenityChips(listing, wanted)]),
       petsRequested && listing.pets_unconfirmed
         ? el("p", { className: "hint", text: "Shown below confirmed pet-friendly listings because the policy is not stated. Ask the landlord before ruling it in or out." })
@@ -375,6 +376,7 @@
         summary += " " + unconfirmed + " shown do not state a pet policy and are listed after confirmed matches.";
       }
       resultsSummary.textContent = summary;
+      unlock("Match Explorer");
       if (!payload.results.length) {
         resultsList.appendChild(el("div", { className: "panel empty", text: "No listings match those filters. Try widening the distance or raising the maximum rent." }));
         return;
@@ -482,6 +484,7 @@
         children.push(el("span", { className: "badge " + label.className }, [el("span", { "aria-hidden": "true", text: label.icon }), label.text]));
       }
       target.replaceChildren(...children);
+      unlock("Rent Detective");
     } catch (error) {
       target.replaceChildren(el("p", { className: "error", text: error.message }));
     }
@@ -505,10 +508,124 @@
     }
   }
 
+  const levels = Array.from(form.querySelectorAll('.quest-level'));
+  const links = Array.from(form.querySelectorAll('.quest-levels a'));
+  const explored = new Set();
+  const achievements = new Set();
+  const saved = new Map();
+  const selected = new Set();
+  const journal = document.querySelector('.quest-dashboard');
+  const progress = document.getElementById('quest-progress');
+  const progressText = document.getElementById('quest-progress-text');
+  const achievementText = document.getElementById('quest-achievements');
+  const savedButton = document.getElementById('quest-saved');
+  const savedList = document.getElementById('quest-saved-list');
+  let activeLevel = 0;
+  let storageAvailable = true;
+  try {
+    const stored = JSON.parse(localStorage.getItem('apartment-quest-saved-v1') || '[]');
+    if (Array.isArray(stored)) stored.forEach(item => { if (item && item.id != null) saved.set(String(item.id), item); });
+  } catch (_) { storageAvailable = false; }
+
+  function unlock(name) {
+    achievements.add(name);
+    achievementText.textContent = Array.from(achievements).map(name => '🏆 ' + name).join(' · ');
+  }
+
+  function updateProgress() {
+    progress.value = explored.size;
+    progressText.textContent = explored.size + ' of 4 levels explored';
+    links.forEach((link, i) => {
+      if (i === activeLevel) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    if (explored.size === 4) unlock('Quest Explorer');
+  }
+
+  function visitLevel(index, scroll) {
+    activeLevel = index;
+    explored.add(index);
+    updateProgress();
+    if (scroll) levels[index].scrollIntoView({block: 'start'});
+  }
+
+  function persistSaved() {
+    try { localStorage.setItem('apartment-quest-saved-v1', JSON.stringify(Array.from(saved.values()))); }
+    catch (_) { storageAvailable = false; }
+  }
+
+  function refreshSaved() {
+    savedButton.textContent = '♡ Saved apartments (' + saved.size + ')';
+    document.querySelectorAll('[data-quest-save]').forEach(button => {
+      const on = saved.has(button.dataset.questSave);
+      button.textContent = on ? '♥ Saved' : '♡ Save apartment';
+      button.setAttribute('aria-pressed', String(on));
+    });
+    savedList.replaceChildren();
+    if (!storageAvailable) savedList.appendChild(el('p', {className:'hint', text:'Browser storage unavailable; favorites may not survive a refresh.'}));
+    if (!saved.size) savedList.appendChild(el('p', {className:'hint', text:'Save apartments to build your shortlist.'}));
+    saved.forEach((item, key) => {
+      const check = el('input', {type:'checkbox', checked:selected.has(key)});
+      check.checked = selected.has(key);
+      check.addEventListener('change', () => {
+        if (check.checked && selected.size >= 2) { check.checked = false; return; }
+        if (check.checked) selected.add(key); else selected.delete(key);
+        refreshSaved();
+      });
+      const remove = el('button', {type:'button', className:'secondary', text:'Remove'});
+      remove.addEventListener('click', () => { saved.delete(key); selected.delete(key); persistSaved(); refreshSaved(); });
+      savedList.appendChild(el('div', {className:'panel'}, [el('strong',{text:item.city}), el('p',{text:money(item.price)+' historical asking rent · '+item.size}), el('label',{className:'check'},[check,'Select for showdown']),remove]));
+    });
+    const compare = el('button',{type:'button',className:'primary',text:'Apartment Showdown ('+selected.size+'/2)',disabled:selected.size!==2});
+    compare.addEventListener('click', () => {
+      const items = Array.from(selected).map(key => saved.get(key));
+      const rows = [['Location',...items.map(x=>x.city)],['Historical asking rent',...items.map(x=>money(x.price))],['Size',...items.map(x=>x.size)],['Distance',...items.map(x=>x.distance)],['Estimated fair rent (80% range)',...items.map(x=>x.low==null?'Not available':money(x.low)+' – '+money(x.high))]];
+      const table = el('table',{},[el('thead',{},[el('tr',{},['Feature','Apartment 1','Apartment 2'].map(x=>el('th',{scope:'col',text:x})))]),el('tbody',{},rows.map(row=>el('tr',{},row.map((x,i)=>el(i===0?'th':'td',i===0?{scope:'row',text:x}:{text:x})))))]);
+      comparison.replaceChildren(el('h3',{text:'Apartment Showdown'}),table);
+      unlock('Apartment Analyst');
+    });
+    const comparison = el('div',{className:'breakdown'});
+    if(saved.size>=2) savedList.append(compare,comparison);
+  }
+
+  function favoriteButton(listing) {
+    if (listing.id == null) return null;
+    const key = String(listing.id);
+    const button = el('button',{type:'button',className:'secondary','data-quest-save':key,'aria-pressed':String(saved.has(key)),text:saved.has(key)?'♥ Saved':'♡ Save apartment'});
+    button.addEventListener('click', () => {
+      if(saved.has(key)) { saved.delete(key); selected.delete(key); }
+      else {
+        saved.set(key,{id:listing.id,city:(listing.cityname||'City not listed')+', '+listing.state,price:listing.price,size:describeSize(listing),distance:describeDistance(listing),low:listing.fair_rent_low,high:listing.fair_rent_high});
+        unlock('Shortlist Starter');
+      }
+      persistSaved(); refreshSaved();
+    });
+    return button;
+  }
+
+  document.querySelector('.quest-progress').hidden = false;
+  journal.hidden = false;
+  savedList.hidden = true;
+  savedList.style.display = "none";
+  savedButton.setAttribute('aria-expanded','false');
+  savedButton.addEventListener('click',()=>{ savedList.hidden=!savedList.hidden; savedList.style.display=savedList.hidden?"none":"grid"; savedButton.setAttribute('aria-expanded',String(!savedList.hidden)); });
+  links.forEach((link,index)=>link.addEventListener('click',()=>visitLevel(index,false)));
+  levels.forEach((level,index)=>{
+    level.addEventListener('focusin',()=>visitLevel(index,false));
+    const next = el('button',{type:'button',className:'secondary',text:index===3?'Review search options ↓':'Next level →'});
+    next.addEventListener('click',()=>{visitLevel(index,false); if(index<3){visitLevel(index+1,true); levels[index+1].querySelector('input,select,button')?.focus({preventScroll:true});}else{form.querySelector('button[type=submit]').focus();}});
+    level.appendChild(next);
+  });
+  updateProgress();
+  refreshSaved();
+
   form.addEventListener("submit", search);
   document.getElementById("estimate-form").addEventListener("submit", estimateRent);
   form.addEventListener("reset", () => {
     window.setTimeout(() => {
+      explored.clear();
+      activeLevel = 0;
+      updateProgress();
       resultsSummary.textContent = "";
       resultsList.replaceChildren(el("div", { className: "panel empty", text: "Set what you are looking for and press Find listings." }));
     }, 0);
