@@ -744,3 +744,230 @@ button.secondary {
   font-size: 0.84rem;
   padding-bottom: 32px;
 }
+
+:root {
+  --bg: #f3f2fb;
+  --surface: #ffffff;
+  --surface-2: #eeebfa;
+  --border: #d9d5e8;
+  --text: #201b39;
+  --text-2: #48435f;
+  --text-3: #625c76;
+  --accent: #5942b8;
+  --bar: #5942b8;
+  --radius: 16px;
+  --shadow: 0 8px 24px #251b4910;
+  --hero-bg: #211b43;
+  --hero-end: #453080;
+  --hero-text: #ffffff;
+  --hero-muted: #e3dcff;
+  --hero-button: #e3d9ff;
+  --hero-button-text: #30205f;
+  --focus: #7957d5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151526;
+    --surface: #202037;
+    --surface-2: #2b2945;
+    --border: #45415f;
+    --text: #f5f2ff;
+    --text-2: #d5cfea;
+    --text-3: #bcb5d1;
+    --accent: #b6a5ff;
+    --accent-ink: #21163e;
+    --bar: #b6a5ff;
+    --shadow: 0 8px 24px #08081330;
+    --focus: #c4b5fd;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151526;
+  --surface: #202037;
+  --surface-2: #2b2945;
+  --border: #45415f;
+  --text: #f5f2ff;
+  --text-2: #d5cfea;
+  --text-3: #bcb5d1;
+  --accent: #b6a5ff;
+  --accent-ink: #21163e;
+  --bar: #b6a5ff;
+  --shadow: 0 8px 24px #08081330;
+  --focus: #c4b5fd;
+}
+html { scroll-behavior: smooth; }
+body { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.site-header { background: linear-gradient(125deg,var(--hero-bg),var(--hero-end)); color: var(--hero-text); padding: 24px 0 30px; }
+.quest-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .02em; }
+.quest-logo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--hero-button); color: var(--hero-button-text); font-size: 28px; }
+.quest-hero { padding: 32px 0 16px; max-width: 850px; }
+.quest-eyebrow { font-size: .75rem; letter-spacing: .16em; font-weight: 800; color: var(--hero-muted); }
+.site-header h1 { font-size: clamp(2rem,5vw,3.8rem); line-height: 1.08; letter-spacing: -.045em; }
+.quest-hero p { max-width: 60ch; }
+.quest-start { display: inline-block; background: var(--hero-button); color: var(--hero-button-text); padding: 13px 22px; border-radius: 12px; text-decoration: none; font-weight: 800; margin-top: 10px; }
+.site-header .tagline { color: var(--hero-muted); font-size: .88rem; }
+.data-notice { font-size: .88rem; }
+.layout { gap: 24px; padding-top: 28px; grid-template-columns: minmax(300px,380px) minmax(0,1fr); }
+.sidebar,.results,.card-grid > * { min-width: 0; }
+.panel,.card { padding: 20px; }
+.panel h2,.quest-results-title { font-size: 1.25rem; letter-spacing: -.025em; }
+.quest-levels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 16px 0; }
+.quest-levels a { display: block; padding: 12px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font-weight: 700; text-decoration: none; font-size: .85rem; }
+.quest-levels a:hover,.quest-levels a[aria-current="step"] { border-color: var(--accent); color: var(--accent); }
+.quest-progress { margin: 16px 0; }
+.quest-progress progress { width: 100%; height: 12px; accent-color: var(--accent); }
+.quest-progress p { font-size: .82rem; color: var(--text-2); }
+.quest-level { border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-top: 20px; scroll-margin-top: 20px; }
+.quest-level legend { color: var(--accent); font-weight: 800; padding: 0 7px; }
+input[type="number"],input[type="text"],select { min-height: 42px; border-radius: 10px; background: var(--surface-2); }
+input[type="checkbox"] { accent-color: var(--accent); }
+.amenity-grid { gap: 6px; }
+.amenity-grid label { padding: 8px; border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.amenity-grid label:has(input:checked) { border-color: var(--accent); background: var(--surface-2); }
+.priority-list li { border-radius: 11px; padding: 9px 7px; gap: 5px; }
+.priority-list li::before { color: var(--accent); }
+.priority-list button { min-width: 32px; height: 34px; border-radius: 8px; }
+button.primary,button.secondary { border-radius: 11px; min-height: 44px; font-weight: 750; }
+button.primary { box-shadow: 0 3px 0 var(--border); }
+button:not(:disabled),a.quest-start,.quest-levels a,.card { transition: transform 150ms ease,border-color 150ms ease,box-shadow 150ms ease; }
+button:not(:disabled):hover,a.quest-start:hover { transform: translateY(-2px); }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.quest-dashboard { border-top: 4px solid var(--accent); }
+#quest-saved-list { display: grid; gap: 10px; margin-top: 10px; }
+.quest-results-title { margin: 20px 0 10px; }
+.card { border-left: 4px solid var(--accent); overflow-wrap: anywhere; }
+.card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+.card-title { font-size: 1.2rem; }
+.asking .amount { font-size: 1.9rem; letter-spacing: -.04em; }
+.score-number { font-size: 1.65rem; color: var(--accent); }
+.meter { height: 10px; border-radius: 999px; }
+.meter-fill { border-radius: 999px; transition: width 150ms ease; }
+.confidence.low { color: var(--text-2); }
+.badge,.chip { white-space: normal; }
+.value-below::before { content: "↓"; }
+.value-within::before { content: "✓"; }
+.value-above::before { content: "↑"; }
+.value-unknown::before,.chip.unknown::before { content: "?"; }
+.chip.no::before { content: "×"; }
+.driver-row { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) auto; }
+.driver-name { white-space: normal; overflow-wrap: anywhere; }
+.driver-bar { border-radius: 999px; }
+.breakdown { overflow-x: auto; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .wrap { padding-left: 12px; padding-right: 12px; } .panel,.card { padding: 14px; } .quest-level { padding: 9px; } .row { grid-template-columns: minmax(0,1fr); } .legend-list div { flex-wrap: wrap; } .explainer .legend-list { grid-template-columns: minmax(0,1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
+
+
+
+
+
+
+/* ========================================
+   APARTMENT QUEST DASHBOARD REDESIGN
+   ======================================== */
+
+   .wrap {
+    max-width: 1440px;
+  }
+  
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 28px;
+  }
+  
+  /* Full-width preference dashboard */
+  
+  #search-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    align-items: start;
+  }
+  
+  #search-form > :not(fieldset) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  
+  #search-form > fieldset {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-width: 0;
+  }
+  
+  #search-form > fieldset:last-of-type {
+    grid-column: 1 / -1;
+  }
+  
+  #search-form > fieldset > button {
+    margin-top: 12px;
+  }
+  
+  /* Quest navigation */
+  
+  .quest-levels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  
+  .quest-levels a {
+    text-align: center;
+  }
+  
+  /* Quest tools side by side */
+  
+  .quest-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .quest-tools > * {
+    min-width: 0;
+  }
+  
+  /* Apartment results */
+  
+  .results-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .results-list > .empty,
+  .results-list > .error {
+    grid-column: 1 / -1;
+  }
+  
+  .results-list .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  
+  /* Dropdown menus */
+  
+  select {
+    appearance: auto;
+    height: 44px;
+  }
+  
+  /* Responsive mobile layout */
+  
+  @media (max-width: 760px) {
+  
+    #search-form,
+    .quest-tools,
+    .results-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .quest-levels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+  }
